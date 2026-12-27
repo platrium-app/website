@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Crossing } from "@/components/ui/crossing"
 
 /** `alone` lists what only one server can use, so a cluster can't have it. */
 const parts = [
@@ -14,7 +15,7 @@ const parts = [
   {
     name: "Storage",
     about: "The content of your files",
-    choices: ["Local disk", "Ceph", "MinIO", "Other S3, like SeaweedFS", "Amazon S3"],
+    choices: ["Local disk", "Ceph", "Other S3, like SeaweedFS", "Amazon S3"],
   },
   {
     name: "Queues",
@@ -43,7 +44,7 @@ const setups = [
   {
     name: "On-premises",
     text: "A cluster on your own hardware, with the database and the storage that you already run.",
-    chosen: ["PostgreSQL", "MinIO", "Redis or Valkey", "Amazon DynamoDB"],
+    chosen: ["PostgreSQL", "Ceph", "Redis or Valkey", "Amazon DynamoDB"],
     users: ["Your organization"],
     programs: ["Platrium Engine", "Platrium Worker"],
     platform: "Kubernetes",
@@ -100,16 +101,21 @@ export function Deployment() {
         part.
       </p>
 
-      <dl className="mt-10 grid gap-x-12 gap-y-6 sm:mt-14 lg:grid-cols-3">
-        {facts.map(([title, text]) => (
-          <div key={title} className="border-t-2 border-ink pt-4">
-            <dt className="font-display text-2xl leading-tight font-medium tracking-tight">{title}</dt>
-            <dd className="mt-2 text-muted">{text}</dd>
-          </div>
-        ))}
-      </dl>
+      <Crossing columns={facts.length} className="mt-16 sm:mt-24">
+        <dl className="grid lg:grid-cols-3">
+          {facts.map(([title, text]) => (
+            <div
+              key={title}
+              className="border-edge px-5 py-7 not-first:border-t sm:px-7 sm:py-9 lg:not-first:border-t-0"
+            >
+              <dt className="font-display text-2xl leading-tight font-medium tracking-tight">{title}</dt>
+              <dd className="mt-2 text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Crossing>
 
-      <div className="mt-14 grid items-center gap-x-1.5 gap-y-6 sm:mt-20 lg:grid-cols-2">
+      <div className="mt-20 grid items-center gap-x-1.5 gap-y-6 sm:mt-28 lg:grid-cols-2">
         <div className="grid grid-cols-3" role="group" aria-label="Start with">
           {setups.map((s) => (
             <Button
@@ -138,7 +144,7 @@ export function Deployment() {
         <Row blocks={setup.users} className="h-14 border border-edge px-2 text-sm sm:text-base" />
         <Row
           blocks={setup.programs}
-          className="h-28 bg-ink px-2 font-display text-xl leading-tight text-page sm:h-36 sm:text-3xl"
+          className="h-28 border border-edge bg-[url(/shots/wallpaper.webp)] bg-[length:90rem_auto] bg-center px-2 font-display text-xl leading-tight sm:h-36 dark:bg-[url(/shots/wallpaper-dark.webp)] sm:text-3xl"
         />
         <Row blocks={[setup.platform]} className="h-14 border border-edge px-2 text-sm sm:text-base" />
         <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -150,18 +156,19 @@ export function Deployment() {
                 {choices.map((choice) => (
                   <label
                     key={choice}
-                    className={`flex min-h-11 cursor-pointer items-center px-2 leading-tight has-checked:bg-ink has-checked:font-medium has-checked:text-page has-disabled:cursor-not-allowed has-disabled:text-muted has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink ${choice === planned ? "" : "has-disabled:line-through"}`}
+                    className={`flex min-h-11 cursor-pointer items-center px-2 leading-tight has-checked:bg-ink/10 has-checked:font-medium has-disabled:cursor-not-allowed has-disabled:text-muted has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink ${choice === planned ? "" : "has-disabled:line-through"}`}
                   >
                     <input
                       type="radio"
                       name={name}
-                      className="sr-only"
+                      className="peer sr-only"
                       checked={chosen[n] === choice}
                       disabled={choice === planned || (setup.cluster && choice === alone)}
                       onChange={() => setChosen(chosen.with(n, choice))}
                     />
                     {choice}
                     {choice === planned && " (planned)"}
+                    <span className="ml-auto size-2.5 shrink-0 bg-accent opacity-0 peer-checked:opacity-100" />
                   </label>
                 ))}
               </div>
