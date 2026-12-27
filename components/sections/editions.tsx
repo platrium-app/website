@@ -54,18 +54,24 @@ export function Editions() {
             <col className="w-1/4" />
           </colgroup>
           <thead className="font-display text-sm tracking-tight sm:text-2xl">
-            <tr className="h-20 sm:h-28">
+            <tr className="h-24 sm:h-32">
               <th scope="col">
                 <span className="sr-only">Feature</span>
               </th>
               <th scope="col" className="text-center font-medium">
                 Community
+                <span className="mt-1 block font-sans text-xs leading-snug font-normal tracking-normal text-ink/75 sm:text-base">
+                  Fully open source
+                </span>
               </th>
               <th
                 scope="col"
                 className="bg-[url(/shots/tracks.webp)] bg-cover text-center font-medium dark:bg-[url(/shots/tracks-dark.webp)]"
               >
                 Enterprise
+                <span className="mt-1 block font-sans text-xs leading-snug font-normal tracking-normal text-ink/75 sm:text-base">
+                  Builds on Community
+                </span>
               </th>
             </tr>
           </thead>
