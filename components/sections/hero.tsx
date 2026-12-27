@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react"
 import { site } from "@/app/site"
 import { ButtonLink } from "@/components/ui/button"
+import { Download } from "@/components/ui/download"
 import { Phone } from "@/components/ui/phone"
 import { Ring } from "@/components/ui/ring"
 import { Shot } from "@/components/ui/shot"
@@ -10,7 +11,7 @@ const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperti
 export function Hero() {
   return (
     <section className="relative -mt-20 overflow-hidden pt-20">
-      <div className="ring-turn absolute top-128 -right-40 size-120 lg:-top-16 lg:right-[-8vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-2rem-min(58vw,60rem))]">
+      <div className="ring-turn absolute top-144 sm:top-128 -right-40 size-120 lg:-top-16 lg:right-[-8vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-2rem-min(58vw,60rem))]">
         <Ring join className="size-full" />
       </div>
       <div className="wrap relative">
@@ -24,11 +25,14 @@ export function Hero() {
             Store, sync and share files on your own servers, without the bloat. Open source, enterprise ready, and runs
             on anything from a Raspberry Pi to a Kubernetes cluster.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ButtonLink href={site.github}>View on GitHub</ButtonLink>
-            <ButtonLink look="secondary" href={site.docs}>
-              Read the docs
+          <div className="mt-8 grid w-fit gap-3 sm:flex">
+            <ButtonLink href={site.docs} className="gap-3">
+              Get started
+              <svg viewBox="0 0 16 16" fill="none" className="size-4 stroke-current stroke-[1.75]" aria-hidden="true">
+                <path d="M3 13 13 3M5 3h8v8" />
+              </svg>
             </ButtonLink>
+            <Download />
           </div>
           <p className="mt-4 text-sm text-muted">In development. There is no release yet.</p>
         </div>
