@@ -1,0 +1,10 @@
+import type { ReactNode } from "react"
+
+/** A dark area with round corners, almost as wide as the window, for something to try out. */
+export function Stage({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <section className="px-2 sm:px-3">
+      <div className={`overflow-hidden rounded-stage bg-black text-white ${className}`}>{children}</div>
+    </section>
+  )
+}
