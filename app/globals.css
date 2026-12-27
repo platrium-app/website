@@ -11,9 +11,6 @@
   --color-edge: light-dark(#b9c0cb, #4a505b);
   --color-blue: #06f;
   --color-red: #ed1a38;
-  --color-teal: #00a9b5;
-  --color-green: #1fa552;
-  --color-purple: #a42bd0;
   /* What to do next, and nothing else. A little darker than the red of the logo, so white text on it is easy to read. */
   --color-accent: #e3132f;
   --font-sans: var(--inter), system-ui, sans-serif;
@@ -22,8 +19,7 @@
   --shadow-float:
     0 0 0 1px light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.16)), 0 2px 4px rgb(0 0 0 / 0.04),
     0 24px 60px -12px light-dark(rgb(0 20 60 / 0.28), rgb(0 0 0 / 0.8));
-  --animate-progress: progress 7s linear both;
-  --animate-wipe: wipe 0.7s cubic-bezier(0.7, 0, 0.15, 1);
+  --animate-progress: progress 3s linear both;
   --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1.08);
 }
 
@@ -121,15 +117,6 @@
 @keyframes turn {
   to {
     transform: rotate(90deg);
-  }
-}
-
-@keyframes wipe {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
   }
 }
 

@@ -1,40 +1,37 @@
 "use client"
 
 import { useEffect, useId, useRef, useState } from "react"
-import { Shot } from "@/components/ui/shot"
+import { Shot, ShotImage } from "@/components/ui/shot"
 
-/** `shot` is a window of the app, and `color` lies behind it. The colours are those of files and folders in the app. */
 const features = [
   {
-    title: "Share with anyone",
-    text: "Add people and groups, or send a link that stops working on the day you choose.",
-    color: "bg-blue",
+    title: "Office integration",
+    text: "Connect an office editor that speaks WOPI, and people edit documents right in the browser.",
+    shot: { name: "web-office", width: 900, height: 760 },
+  },
+  {
+    title: "Sharing and Shared Drives",
+    text: "Add people and groups, or send a link with an end date. A Shared Drive belongs to everyone in it.",
     shot: { name: "web-share", width: 576, height: 576 },
   },
   {
-    title: "Go back in time",
-    text: "Every change keeps the version before it. Name the ones that matter, and they stay.",
-    color: "bg-teal",
-    shot: { name: "web-versions", width: 448, height: 338 },
-  },
-  {
-    title: "Find it instantly",
+    title: "Search everywhere",
     text: "Press ⌘K and type a part of the name. Narrow it down by type, date, place or owner.",
-    color: "bg-green",
     shot: { name: "web-search", width: 672, height: 558 },
   },
   {
-    title: "Bring your own login",
+    title: "Single Sign-On",
     text: "Connect your OpenID provider, and people sign in with the account they have already.",
-    color: "bg-purple",
     shot: { name: "web-login", width: 384, height: 490 },
+  },
+  {
+    title: "Version history",
+    text: "Every change keeps the version before it. Name the ones that matter, and they stay.",
+    shot: { name: "web-versions", width: 448, height: 338 },
   },
 ]
 
 const RADIUS = 26
-
-/** How long a feature stays: time to look at the picture, and to read the text at about 200 words a minute. */
-const seconds = (text: string) => 2.5 + text.split(" ").length * 0.3
 
 /** As large as in the app, or as large as fits into the container. */
 function Window({ shot }: { shot: (typeof features)[number]["shot"] }) {
@@ -57,7 +54,7 @@ function Window({ shot }: { shot: (typeof features)[number]["shot"] }) {
 export function Features() {
   const id = useId()
   const ref = useRef<HTMLDivElement>(null)
-  const [[active, previous], setActive] = useState([0, 0])
+  const [active, setActive] = useState(0)
   const [visible, setVisible] = useState(false)
   // Goes from one to the next until somebody picks one. With reduced motion it never starts.
   const [auto, setAuto] = useState(true)
@@ -84,20 +81,21 @@ export function Features() {
         className="group mt-12 grid gap-x-16 gap-y-8 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center"
       >
         <div
-          className="@container-size relative h-96 isolate overflow-hidden max-lg:-mx-5 sm:h-[34rem] sm:max-lg:mx-0 lg:order-last lg:h-[42rem]"
+          className="@container-size relative h-96 overflow-hidden max-lg:-mx-5 sm:h-[34rem] sm:max-lg:mx-0 lg:order-last lg:h-[42rem]"
           aria-hidden="true"
         >
-          {features.map(({ title, color, shot }, n) => (
+          <ShotImage dark name="wallpaper" alt="" className="absolute inset-0 size-full object-cover" />
+          {features.map(({ title, shot }, n) => (
             <div
               key={title}
-              className={`absolute inset-0 flex items-center justify-center ${color} ${n === active ? "z-20 motion-safe:animate-wipe" : n === previous ? "z-10" : ""}`}
+              className={`absolute inset-0 flex items-center justify-center transition duration-500 ease-out motion-reduce:transition-none ${n === active ? "" : "scale-97 opacity-0"}`}
             >
               <Window shot={shot} />
             </div>
           ))}
         </div>
 
-        <ul className="lg:min-h-[30rem]">
+        <ul className="lg:min-h-[36rem]">
           {features.map(({ title, text }, n) => {
             const open = n === active
             return (
@@ -105,8 +103,7 @@ export function Features() {
                 {open && (
                   <div
                     className={`absolute inset-x-0 -top-px h-0.5 origin-left bg-ink group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] ${auto ? "motion-safe:animate-progress" : ""} ${visible ? "" : "[animation-play-state:paused]"}`}
-                    style={{ animationDuration: `${seconds(text)}s` }}
-                    onAnimationEnd={() => setActive([(n + 1) % features.length, n])}
+                    onAnimationEnd={() => setActive((n + 1) % features.length)}
                   />
                 )}
                 <h3>
@@ -115,7 +112,7 @@ export function Features() {
                     aria-expanded={open}
                     aria-controls={`${id}-${n}`}
                     onClick={() => {
-                      if (!open) setActive([n, active])
+                      setActive(n)
                       setAuto(false)
                     }}
                     className={`-mx-3 w-[calc(100%+1.5rem)] cursor-pointer px-3 py-5 text-left font-display text-[1.75rem] leading-tight font-medium tracking-[-0.03em] -outline-offset-2! transition-colors sm:text-4xl ${open ? "" : "text-muted hover:text-ink"}`}
