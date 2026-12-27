@@ -12,7 +12,7 @@ const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperti
 
 export function Hero() {
   return (
-    <section className="relative -mt-20 overflow-hidden pt-20">
+    <section className="relative -mt-20 overflow-x-clip pt-20">
       <div className="ring-turn absolute top-137 sm:top-118 -right-40 size-120 lg:-top-16 lg:right-[-8vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-2rem-min(58vw,60rem))]">
         <Ring join className="size-full" />
       </div>
