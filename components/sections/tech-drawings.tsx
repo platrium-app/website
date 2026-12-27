@@ -505,7 +505,7 @@ export function Scale() {
   )
   return (
     <Drawing>
-      {row("Engine", "Requests", 0, 0, "blue")}
+      {row("Engine", "Client Requests", 0, 0, "blue")}
       {row("Worker", "Jobs (Ex. Storage Events, Notifications, etc.)", 146, 0.02, "accent")}
     </Drawing>
   )
