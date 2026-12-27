@@ -20,6 +20,9 @@
     0 0 0 1px light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.16)), 0 2px 4px rgb(0 0 0 / 0.04),
     0 24px 60px -12px light-dark(rgb(0 20 60 / 0.28), rgb(0 0 0 / 0.8));
   --animate-progress: progress 3s linear both;
+  --animate-light: light 6s infinite both;
+  --animate-move: move 5s cubic-bezier(0.7, 0, 0.15, 1) infinite alternate both;
+  --animate-serve: serve 7.5s infinite both;
   --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1.08);
 }
 
@@ -123,6 +126,43 @@
 @keyframes progress {
   from {
     transform: scaleX(0);
+  }
+}
+
+@keyframes light {
+  0%,
+  25%,
+  100% {
+    fill: var(--color-edge);
+  }
+  5%,
+  20% {
+    fill: var(--color-accent);
+  }
+}
+
+@keyframes move {
+  0%,
+  20% {
+    translate: 0;
+    fill: var(--color-edge);
+  }
+  60%,
+  100% {
+    translate: 220px;
+    fill: var(--color-accent);
+  }
+}
+
+@keyframes serve {
+  0%,
+  20%,
+  100% {
+    opacity: 1;
+  }
+  5%,
+  15% {
+    opacity: 0;
   }
 }
 

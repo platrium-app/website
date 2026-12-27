@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { Move, Servers, Tenants } from "@/components/sections/deployment-drawings"
 import { Button } from "@/components/ui/button"
 import { Crossing } from "@/components/ui/crossing"
 
@@ -62,12 +63,21 @@ const setups = [
 ]
 
 const facts = [
-  [
-    "Multi-tenant from the ground up",
-    "Everything belongs to an organization. More than one needs the Enterprise Edition.",
-  ],
-  ["Move storage while people work", "Every file can be opened during the move, and nothing has to be restarted."],
-  ["Add or stop servers at any time", "In a cluster, no server keeps anything that another one needs."],
+  {
+    title: "Multi-tenant from the ground up",
+    text: "Everything belongs to an organization. More than one needs the Enterprise Edition.",
+    Drawing: Tenants,
+  },
+  {
+    title: "Move storage while people work",
+    text: "Every file can be opened during the move, and nothing has to be restarted.",
+    Drawing: Move,
+  },
+  {
+    title: "Add or stop servers at any time",
+    text: "In a cluster, no server keeps anything that another one needs.",
+    Drawing: Servers,
+  },
 ]
 
 /** A row of blocks. All four places are always there, so blocks grow and shrink when their number changes. */
@@ -101,14 +111,17 @@ export function Deployment() {
         part.
       </p>
 
-      <Crossing columns={facts.length} className="mt-16 sm:mt-24">
+      <Crossing columns={facts.length} className="mt-16 sm:mt-28">
         <dl className="grid lg:grid-cols-3">
-          {facts.map(([title, text]) => (
+          {facts.map(({ title, text, Drawing }) => (
             <div
               key={title}
-              className="border-edge px-5 py-7 not-first:border-t sm:px-7 sm:py-9 lg:not-first:border-t-0"
+              className="group border-edge px-5 py-7 not-first:border-t sm:px-7 sm:py-9 lg:not-first:border-t-0"
             >
-              <dt className="font-display text-2xl leading-tight font-medium tracking-tight">{title}</dt>
+              <dt className="font-display text-2xl leading-tight font-medium tracking-tight">
+                <Drawing />
+                <span className="mt-8 block">{title}</span>
+              </dt>
               <dd className="mt-2 text-muted">{text}</dd>
             </div>
           ))}

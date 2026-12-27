@@ -11,7 +11,7 @@ export default function Page() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="pb-3">
+      <main id="main" className="overflow-x-clip pb-3">
         <Hero />
         <Features />
         <Deployment />
