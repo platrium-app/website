@@ -157,7 +157,7 @@ export function Deployment() {
         <Row blocks={setup.users} className="h-14 border border-edge px-2 text-sm sm:text-base" />
         <Row
           blocks={setup.programs}
-          className="h-28 border border-edge bg-[url(/shots/wallpaper.webp)] bg-[length:90rem_auto] bg-center px-2 font-display text-xl leading-tight sm:h-36 dark:bg-[url(/shots/wallpaper-dark.webp)] sm:text-3xl"
+          className="h-28 border border-edge bg-[url(/shots/panel.webp)] bg-[length:90rem_100%] bg-center px-2 font-display text-xl leading-tight sm:h-36 dark:bg-[url(/shots/panel-dark.webp)] sm:text-3xl"
         />
         <Row blocks={[setup.platform]} className="h-14 border border-edge px-2 text-sm sm:text-base" />
         <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -169,7 +169,7 @@ export function Deployment() {
                 {choices.map((choice) => (
                   <label
                     key={choice}
-                    className={`flex min-h-11 cursor-pointer items-center px-2 leading-tight has-checked:bg-ink/10 has-checked:font-medium has-disabled:cursor-not-allowed has-disabled:text-muted has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink ${choice === planned ? "" : "has-disabled:line-through"}`}
+                    className={`tint group flex min-h-11 cursor-pointer items-center px-2 leading-tight has-checked:bg-ink/10 has-checked:bg-none has-disabled:bg-none has-checked:font-medium has-disabled:cursor-not-allowed has-disabled:text-muted has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink ${choice === planned ? "" : "has-disabled:line-through"}`}
                   >
                     <input
                       type="radio"
@@ -181,7 +181,7 @@ export function Deployment() {
                     />
                     {choice}
                     {choice === planned && " (planned)"}
-                    <span className="ml-auto size-2.5 shrink-0 bg-accent opacity-0 peer-checked:opacity-100" />
+                    <span className="ml-auto size-2.5 shrink-0 bg-accent opacity-0 transition-opacity peer-checked:opacity-100 group-hover:peer-enabled:peer-not-checked:opacity-40" />
                   </label>
                 ))}
               </div>

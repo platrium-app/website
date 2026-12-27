@@ -63,7 +63,7 @@ export function Editions() {
               </th>
               <th
                 scope="col"
-                className="bg-[url(/shots/wallpaper.webp)] bg-cover text-center font-medium dark:bg-[url(/shots/wallpaper-dark.webp)]"
+                className="bg-[url(/shots/tracks.webp)] bg-cover text-center font-medium dark:bg-[url(/shots/tracks-dark.webp)]"
               >
                 Enterprise
               </th>
