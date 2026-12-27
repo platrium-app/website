@@ -34,8 +34,11 @@ export function Hero() {
             </ButtonLink>
             <Download />
           </div>
-          <div className="mt-4 flex flex-wrap gap-x-4 text-sm text-muted">
+          <div className="mt-4 gap-x-2 text-sm text-muted sm:flex">
             <p>Latest release {site.version}</p>
+            <span className="max-sm:hidden" aria-hidden="true">
+              ·
+            </span>
             <div>
               Incorrect platform? <Clients />
             </div>

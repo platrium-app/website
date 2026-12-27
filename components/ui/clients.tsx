@@ -12,7 +12,7 @@ export function Clients() {
     <Dialog
       title="All clients"
       className="modal"
-      triggerClass="inline-flex items-center gap-1.5 text-ink underline underline-offset-4"
+      triggerClass="inline-flex items-center gap-1.5 text-ink underline underline-offset-4 focus-visible:outline-offset-1"
       trigger={
         <>
           See all clients
