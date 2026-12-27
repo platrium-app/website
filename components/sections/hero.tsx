@@ -10,21 +10,19 @@ const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperti
 export function Hero() {
   return (
     <section className="relative -mt-20 overflow-hidden pt-20">
-      <div className="ring-turn absolute top-128 -right-40 size-120 lg:-top-16 lg:right-[-8vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-2rem-min(58vw,60rem))]">
+      <div className="ring-turn absolute top-116 -right-40 size-120 lg:-top-16 lg:right-[-8vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-2rem-min(58vw,60rem))]">
         <Ring join className="size-full" />
       </div>
       <div className="wrap relative">
         <div className="max-w-[46rem] pt-14 sm:pt-20 lg:max-w-[54vw] 2xl:max-w-[50rem]">
           <h1>
-            The file server,
+            Self-hosted drive,
             <br />
-            rebuilt
-            <br />
-            for speed.
+            rebuilt for speed.
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg text-pretty text-muted sm:text-xl sm:leading-relaxed lg:max-w-[27rem]">
-            Your files, on your servers, without the bloat. Open source, with native apps, sharing, versions and office
-            documents.
+            Store, sync and share files on your own servers, without the bloat. Open source, with native apps, versions
+            and office documents.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href={site.github}>View on GitHub</ButtonLink>
