@@ -14,7 +14,7 @@ const parts = [
   {
     name: "Storage",
     about: "The content of your files",
-    choices: ["Local disk", "Amazon S3", "Ceph", "SeaweedFS", "Other S3-compatible"],
+    choices: ["Local disk", "Ceph", "MinIO", "Other S3, like SeaweedFS", "Amazon S3"],
   },
   {
     name: "Queues",
@@ -25,7 +25,7 @@ const parts = [
   {
     name: "File index",
     about: "The chunks of each file",
-    choices: ["Badger, built in", "Amazon DynamoDB"],
+    choices: ["Badger, built in", "TiKV", "Amazon DynamoDB"],
     alone: "Badger, built in",
     planned: "TiKV",
   },
@@ -38,20 +38,24 @@ const setups = [
     chosen: ["SQLite", "Local disk", "Built in", "Badger, built in"],
     users: ["You and your family"],
     programs: ["Platrium"],
+    platform: "Docker Compose",
   },
   {
     name: "On-premises",
-    text: "Your own server, with the database and the storage that you already run.",
-    chosen: ["PostgreSQL", "Ceph", "Redis or Valkey", "Badger, built in"],
+    text: "A cluster on your own hardware, with the database and the storage that you already run.",
+    chosen: ["PostgreSQL", "MinIO", "Redis or Valkey", "Amazon DynamoDB"],
     users: ["Your organization"],
-    programs: ["Platrium"],
+    programs: ["Platrium Engine", "Platrium Worker"],
+    platform: "Kubernetes",
+    cluster: true,
   },
   {
     name: "Cloud provider",
     text: "Many organizations on one cluster. Each has its own people, files and sign-in.",
-    chosen: ["PostgreSQL", "Amazon S3", "Amazon SQS", "Amazon DynamoDB"],
+    chosen: ["PostgreSQL", "Ceph", "Redis or Valkey", "Amazon DynamoDB"],
     users: ["Org A", "Org B", "Org C", "Org D"],
-    programs: ["Engine", "Engine", "Worker", "Worker"],
+    programs: ["Platrium Engine", "Platrium Worker"],
+    platform: "Kubernetes",
     cluster: true,
   },
 ]
@@ -68,17 +72,15 @@ const facts = [
 /** A row of blocks. All four places are always there, so blocks grow and shrink when their number changes. */
 function Row({ blocks, className }: { blocks: string[]; className: string }) {
   return (
-    <ul className="flex">
+    <ul className="-ml-1.5 flex">
       {[0, 1, 2, 3].map((n) => (
         <li
           key={n}
           aria-hidden={!blocks[n]}
           className={`min-w-0 basis-0 overflow-hidden transition-[flex-grow,opacity] duration-500 ease-in-out motion-reduce:transition-none ${blocks[n] ? "grow" : "grow-0 opacity-0"}`}
         >
-          <div
-            className={`grid place-items-center truncate font-medium ${n > 0 && blocks[n] ? "ml-1.5" : ""} ${className}`}
-          >
-            {blocks[n] ?? ""}
+          <div className="pl-1.5">
+            <div className={`flex items-center justify-center text-center font-medium ${className}`}>{blocks[n]}</div>
           </div>
         </li>
       ))}
@@ -98,7 +100,16 @@ export function Deployment() {
         part.
       </p>
 
-      <div className="mt-12 grid items-end gap-x-16 gap-y-6 sm:mt-16 lg:grid-cols-[auto_1fr]">
+      <dl className="mt-10 grid gap-x-12 gap-y-6 sm:mt-14 lg:grid-cols-3">
+        {facts.map(([title, text]) => (
+          <div key={title} className="border-t-2 border-ink pt-4">
+            <dt className="font-display text-2xl leading-tight font-medium tracking-tight">{title}</dt>
+            <dd className="mt-2 text-muted">{text}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-14 grid items-center gap-x-1.5 gap-y-6 sm:mt-20 lg:grid-cols-2">
         <div className="grid grid-cols-3" role="group" aria-label="Start with">
           {setups.map((s) => (
             <Button
@@ -109,20 +120,27 @@ export function Deployment() {
                 setSetup(s)
                 setChosen(s.chosen)
               }}
-              className="px-2! text-sm sm:px-7! sm:text-base"
+              className="px-1! text-sm sm:text-base"
             >
               {s.name}
             </Button>
           ))}
         </div>
-        <p className="min-h-[3lh] max-w-[34rem] text-lg text-pretty text-muted sm:min-h-[2lh]" aria-live="polite">
+        <p
+          className="min-h-[3lh] max-w-[34rem] text-lg text-pretty text-muted sm:min-h-[2lh] lg:pl-5"
+          aria-live="polite"
+        >
           {setup.text}
         </p>
       </div>
 
-      <div className="mt-8 space-y-1.5">
+      <div className="mt-6 space-y-1.5">
         <Row blocks={setup.users} className="h-14 border border-edge px-2 text-sm sm:text-base" />
-        <Row blocks={setup.programs} className="h-28 bg-ink px-2 font-display text-lg text-page sm:h-36 sm:text-3xl" />
+        <Row
+          blocks={setup.programs}
+          className="h-28 bg-ink px-2 font-display text-xl leading-tight text-page sm:h-36 sm:text-3xl"
+        />
+        <Row blocks={[setup.platform]} className="h-14 border border-edge px-2 text-sm sm:text-base" />
         <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
           {parts.map(({ name, about, choices, alone, planned }, n) => (
             <fieldset key={name} className="min-w-0 border border-edge p-5">
@@ -132,38 +150,29 @@ export function Deployment() {
                 {choices.map((choice) => (
                   <label
                     key={choice}
-                    className="flex min-h-11 cursor-pointer items-center gap-3 px-2 has-checked:bg-ink has-checked:font-medium has-checked:text-page has-disabled:cursor-not-allowed has-disabled:text-muted has-disabled:line-through has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+                    className={`flex min-h-11 cursor-pointer items-center px-2 leading-tight has-checked:bg-ink has-checked:font-medium has-checked:text-page has-disabled:cursor-not-allowed has-disabled:text-muted has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink ${choice === planned ? "" : "has-disabled:line-through"}`}
                   >
                     <input
                       type="radio"
                       name={name}
                       className="sr-only"
                       checked={chosen[n] === choice}
-                      disabled={setup.cluster && choice === alone}
+                      disabled={choice === planned || (setup.cluster && choice === alone)}
                       onChange={() => setChosen(chosen.with(n, choice))}
                     />
                     {choice}
+                    {choice === planned && " (planned)"}
                   </label>
                 ))}
-                {planned && <p className="flex min-h-11 items-center px-2 text-muted">{planned} (planned)</p>}
               </div>
             </fieldset>
           ))}
         </div>
       </div>
-      <p className="mt-4 min-h-[4lh] text-sm text-muted sm:min-h-[2lh] lg:min-h-[1lh]">
+      <p className="mt-4 min-h-[6lh] max-w-[52rem] text-sm text-pretty text-muted sm:min-h-[3lh] lg:min-h-[2lh]">
         {setup.cluster &&
-          "Engines answer the apps, workers do the jobs in the background. A cluster also needs Redis or Valkey, and can’t use what is crossed out."}
+          "The engine answers the apps, the worker does the jobs in the background, and you can run many of each. A cluster also needs Redis or Valkey, and Amazon DynamoDB until TiKV is there. It can’t use what is crossed out."}
       </p>
-
-      <dl className="mt-12 grid gap-x-12 gap-y-8 lg:grid-cols-3">
-        {facts.map(([title, text]) => (
-          <div key={title}>
-            <dt className="font-display text-xl font-medium tracking-tight">{title}</dt>
-            <dd className="mt-2 text-muted">{text}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   )
 }
