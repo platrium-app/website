@@ -10,7 +10,7 @@ export function Header() {
         Platrium
       </a>
       <nav className="flex items-center gap-1 bg-page p-1 text-[0.95rem]">
-        <a href={site.docs} className="px-4 py-2 hover:text-blue">
+        <a href={site.docs} className="px-4 py-2 underline-offset-4 hover:underline">
           Docs
         </a>
         <ButtonLink look="secondary" href={site.github} className="h-10! px-5!">

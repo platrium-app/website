@@ -1,10 +1,8 @@
 import type { ComponentProps } from "react"
 
 const looks = {
-  primary: "bg-ink text-page [--sweep:var(--color-blue)] [--sweep-text:white]",
-  secondary:
-    "bg-page text-ink shadow-[inset_0_0_0_1px_var(--color-edge)] [--sweep:var(--color-ink)] [--sweep-text:var(--color-page)]",
-  light: "bg-white text-black [--sweep:var(--color-blue)] [--sweep-text:white]",
+  primary: "bg-accent text-white",
+  secondary: "bg-page text-ink shadow-[inset_0_0_0_1px_var(--color-edge)]",
 }
 
 export type Look = keyof typeof looks

@@ -188,7 +188,7 @@ export function Upload() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button look="light" onClick={action.run} className="min-w-56">
+            <Button onClick={action.run} className="min-w-56">
               {action.label}
             </Button>
             <p role="status" className="text-white/80">

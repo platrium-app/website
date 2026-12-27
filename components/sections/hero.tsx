@@ -20,7 +20,7 @@ export function Hero() {
             <br />
             rebuilt for speed.
           </h1>
-          <p className="mt-6 max-w-[34rem] text-lg text-pretty text-muted sm:text-xl sm:leading-relaxed lg:max-w-[27rem]">
+          <p className="mt-6 max-w-[34rem] text-lg text-pretty text-muted sm:text-xl sm:leading-relaxed lg:max-w-[min(36rem,46vw)]">
             Store, sync and share files on your own servers, without the bloat. Open source, enterprise ready, and runs
             on anything from a Raspberry Pi to a Kubernetes cluster.
           </p>

@@ -4,7 +4,9 @@ import type { ReactNode } from "react"
 export function Stage({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <section className="px-2 sm:px-3">
-      <div className={`overflow-hidden rounded-stage bg-stage text-white ${className}`}>{children}</div>
+      <div className={`overflow-hidden rounded-stage bg-stage text-white ${className}`}>
+        <div className="scheme-dark">{children}</div>
+      </div>
     </section>
   )
 }

@@ -11,6 +11,8 @@
   --color-edge: light-dark(#b9c0cb, #4a505b);
   --color-blue: #06f;
   --color-red: #ed1a38;
+  /* What to do next, and nothing else. A little darker than the red of the logo, so white text on it is easy to read. */
+  --color-accent: #e3132f;
   --font-sans: var(--inter), system-ui, sans-serif;
   --font-display: var(--grotesk), system-ui, sans-serif;
   --radius-stage: 2rem;
@@ -55,13 +57,13 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-3 outline-blue;
+    @apply outline-2 outline-offset-3 outline-ink;
   }
 }
 
 /* On hover a colour fills the button from the left. When the pointer leaves, it goes out to the right. */
 @utility sweep {
-  background-image: linear-gradient(var(--sweep), var(--sweep));
+  background-image: linear-gradient(var(--color-ink), var(--color-ink));
   background-repeat: no-repeat;
   background-position: right;
   background-size: 0% 100%;
@@ -70,7 +72,7 @@
     color 0.2s 0.1s;
 
   @variant hover {
-    color: var(--sweep-text);
+    color: var(--color-page);
     background-position: left;
     background-size: 100% 100%;
   }
