@@ -113,19 +113,11 @@
   animation-range: 0 5rem;
 }
 
-.sidebar {
-  @apply m-0 ml-auto h-dvh max-h-none w-80 max-w-[85vw] translate-x-full border-l border-edge bg-page text-ink;
+dialog {
+  @apply border-edge bg-page text-ink;
 
   &::backdrop {
     @apply bg-black/60 opacity-0;
-  }
-
-  &[open] {
-    @apply translate-x-0;
-
-    @starting-style {
-      @apply translate-x-full;
-    }
   }
 
   &[open]::backdrop {
@@ -137,11 +129,35 @@
   }
 }
 
+.sidebar {
+  @apply m-0 ml-auto h-dvh max-h-none w-80 max-w-[85vw] translate-x-full border-l;
+
+  &[open] {
+    @apply translate-x-0;
+
+    @starting-style {
+      @apply translate-x-full;
+    }
+  }
+}
+
+.modal {
+  @apply m-auto w-[26rem] max-w-[calc(100vw-2.5rem)] translate-y-6 border opacity-0;
+
+  &[open] {
+    @apply translate-y-0 opacity-100;
+
+    @starting-style {
+      @apply translate-y-6 opacity-0;
+    }
+  }
+}
+
 html {
   scroll-padding-top: 2rem;
 }
 
-html:has(.sidebar[open]) {
+html:has(dialog[open]) {
   overflow: hidden;
 }
 
@@ -150,8 +166,8 @@ html:has(.sidebar[open]) {
     scroll-behavior: smooth;
   }
 
-  .sidebar,
-  .sidebar::backdrop {
+  dialog,
+  dialog::backdrop {
     transition: 0.35s cubic-bezier(0.7, 0, 0.15, 1) allow-discrete;
     transition-property: translate, opacity, display, overlay;
   }

@@ -1,5 +1,5 @@
 import { site } from "@/app/site"
-import { Menu } from "@/components/ui/menu"
+import { Dialog } from "@/components/ui/dialog"
 import { Ring } from "@/components/ui/ring"
 import { Star } from "@/components/ui/star"
 
@@ -30,7 +30,17 @@ export function Header() {
             Docs
           </a>
           <Star className="h-10! px-5! max-sm:hidden" />
-          <Menu>
+          <Dialog
+            title="Menu"
+            className="sidebar"
+            triggerLabel="Open the menu"
+            triggerClass="-mr-2 grid size-11 place-items-center lg:hidden"
+            trigger={
+              <svg viewBox="0 0 24 24" className="size-6 stroke-current stroke-[1.75]" aria-hidden="true">
+                <path d="M3 8h18M3 16h18" />
+              </svg>
+            }
+          >
             <nav aria-label="Sections" className="flex flex-col font-display text-2xl font-medium tracking-tight">
               {sections.map(([name, href]) => (
                 <a key={href} href={href} className="tint border-b border-edge px-5 py-4">
@@ -42,7 +52,7 @@ export function Header() {
               </a>
             </nav>
             <Star className="mx-5 mt-auto mb-5" />
-          </Menu>
+          </Dialog>
         </div>
       </div>
     </header>

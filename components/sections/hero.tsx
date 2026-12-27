@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react"
 import { site } from "@/app/site"
+import { Arrow } from "@/components/ui/arrow"
 import { ButtonLink } from "@/components/ui/button"
+import { Clients } from "@/components/ui/clients"
 import { Download } from "@/components/ui/download"
 import { Phone } from "@/components/ui/phone"
 import { Ring } from "@/components/ui/ring"
@@ -28,13 +30,16 @@ export function Hero() {
           <div className="mt-8 grid w-fit gap-3 sm:flex">
             <ButtonLink href={site.docs} className="gap-3">
               Get started
-              <svg viewBox="0 0 16 16" fill="none" className="size-4 stroke-current stroke-[1.75]" aria-hidden="true">
-                <path d="M3 13 13 3M5 3h8v8" />
-              </svg>
+              <Arrow />
             </ButtonLink>
             <Download />
           </div>
-          <p className="mt-4 text-sm text-muted">In development. There is no release yet.</p>
+          <div className="mt-4 flex flex-wrap gap-x-4 text-sm text-muted">
+            <p>Latest release {site.version}</p>
+            <div>
+              Incorrect platform? <Clients />
+            </div>
+          </div>
         </div>
         <div className="relative mt-14 pb-14 sm:pb-24 lg:mt-16">
           <Shot

@@ -18,10 +18,18 @@ export const platforms = {
 
 export type Platform = keyof typeof platforms
 
+export function Logo({ platform, className = "" }: { platform: Platform; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`size-5 fill-current ${className}`} aria-hidden="true">
+      <path d={platforms[platform]} />
+    </svg>
+  )
+}
+
 function detect(): Platform | undefined {
   const agent = navigator.userAgent
-  // An iPad says that it is a Mac, but no Mac has a touchscreen.
-  if (/iPhone|iPad/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1)) return "iOS"
+  // An iPad says that it is a Mac, but only iOS and iPadOS know this style.
+  if (/iPhone|iPad/.test(agent) || CSS.supports("-webkit-touch-callout", "none")) return "iOS"
   if (/Android/.test(agent)) return "Android"
   if (/Mac/.test(agent)) return "macOS"
   if (/Windows/.test(agent)) return "Windows"
