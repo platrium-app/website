@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { Move, Servers, Tenants } from "@/components/sections/deployment-drawings"
 import { Button } from "@/components/ui/button"
 import { Crossing } from "@/components/ui/crossing"
+import { Logo } from "@/components/ui/logo"
 
 /** `alone` lists what only one server can use, so a cluster can't have it. */
 const parts = [
@@ -40,7 +41,7 @@ const setups = [
     chosen: ["SQLite", "Local disk", "Built in", "Badger, built in"],
     users: ["You and your family"],
     programs: ["Platrium"],
-    platform: "Docker Compose",
+    platform: "Docker Compose" as const,
   },
   {
     name: "On-premises",
@@ -48,7 +49,7 @@ const setups = [
     chosen: ["PostgreSQL", "Ceph", "Redis or Valkey", "Amazon DynamoDB"],
     users: ["Your organization"],
     programs: ["Platrium Engine", "Platrium Worker"],
-    platform: "Kubernetes",
+    platform: "Kubernetes" as const,
     cluster: true,
   },
   {
@@ -57,7 +58,7 @@ const setups = [
     chosen: ["PostgreSQL", "Ceph", "Redis or Valkey", "Amazon DynamoDB"],
     users: ["Org A", "Org B", "Org C", "Org D"],
     programs: ["Platrium Engine", "Platrium Worker"],
-    platform: "Kubernetes",
+    platform: "Kubernetes" as const,
     cluster: true,
   },
 ]
@@ -81,7 +82,7 @@ const facts = [
 ]
 
 /** A row of blocks. All four places are always there, so blocks grow and shrink when their number changes. */
-function Row({ blocks, className }: { blocks: string[]; className: string }) {
+function Row({ blocks, className }: { blocks: ReactNode[]; className: string }) {
   return (
     <ul className="-ml-1.5 flex">
       {[0, 1, 2, 3].map((n) => (
@@ -159,7 +160,15 @@ export function Deployment() {
           blocks={setup.programs}
           className="h-28 border border-edge bg-[url(/shots/panel.webp)] bg-[length:90rem_100%] bg-center px-2 font-display text-xl leading-tight sm:h-36 dark:bg-[url(/shots/panel-dark.webp)] sm:text-3xl"
         />
-        <Row blocks={[setup.platform]} className="h-14 border border-edge px-2 text-sm sm:text-base" />
+        <Row
+          blocks={[
+            <>
+              <Logo name={setup.platform} className="mr-2.5 size-6" />
+              {setup.platform}
+            </>,
+          ]}
+          className="h-14 border border-edge px-2 text-sm sm:text-base"
+        />
         <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
           {parts.map(({ name, about, choices, alone, planned }, n) => (
             <fieldset key={name} className="min-w-0 border border-edge p-5">
