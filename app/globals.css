@@ -7,6 +7,7 @@
   --color-page: light-dark(#fff, #000);
   --color-ink: light-dark(#000, #fff);
   --color-stage: light-dark(#000, #15171b);
+  --color-panel: light-dark(#f0f2f5, #15171b);
   --color-muted: light-dark(#565c66, #a3a9b4);
   --color-edge: light-dark(#b9c0cb, #4a505b);
   --color-blue: #06f;

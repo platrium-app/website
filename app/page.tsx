@@ -1,3 +1,4 @@
+import { Features } from "@/components/sections/features"
 import { Header } from "@/components/sections/header"
 import { Hero } from "@/components/sections/hero"
 import { Upload } from "@/components/sections/upload"
@@ -9,9 +10,10 @@ export default function Page() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="pb-3">
+      <main id="main">
         <Hero />
         <Upload />
+        <Features />
       </main>
     </>
   )
