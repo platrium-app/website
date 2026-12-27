@@ -55,14 +55,15 @@ function Window({ shot }: { shot: (typeof features)[number]["shot"] }) {
 
 export function Features() {
   const id = useId()
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(0)
   const [visible, setVisible] = useState(false)
   // Goes from one to the next until somebody picks one. With reduced motion it never starts.
   const [auto, setAuto] = useState(true)
 
+  // Starts once the list has reached the middle of the window, and from the beginning every time.
   useEffect(() => {
-    const seen = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 })
+    const seen = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: "0px 0px -50%" })
     seen.observe(ref.current!)
     return () => seen.disconnect()
   }, [])
@@ -78,10 +79,7 @@ export function Features() {
         What people love and what companies need. Multi-tenant from the ground up, and built for cloud providers too.
       </p>
 
-      <div
-        ref={ref}
-        className="group mt-12 grid gap-x-16 gap-y-8 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center"
-      >
+      <div className="mt-12 grid gap-x-16 gap-y-8 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
         <div
           className="@container-size relative h-96 overflow-hidden max-lg:-mx-5 sm:h-[34rem] sm:max-lg:mx-0 lg:order-last lg:h-[42rem]"
           aria-hidden="true"
@@ -111,14 +109,14 @@ export function Features() {
           ))}
         </div>
 
-        <ul className="lg:min-h-[36rem]">
+        <ul ref={ref} className="lg:min-h-[36rem]">
           {features.map(({ title, text }, n) => {
             const open = n === active
             return (
-              <li key={title} className="relative border-t border-edge">
+              <li key={title} className="group relative border-t border-edge">
                 {open && (
                   <div
-                    className={`absolute inset-x-0 -top-px h-0.5 origin-left bg-ink group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] ${auto ? "motion-safe:animate-progress" : ""} ${visible ? "" : "[animation-play-state:paused]"}`}
+                    className={`absolute inset-x-0 -top-px h-0.5 origin-left bg-ink group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] ${!auto ? "" : visible ? "motion-safe:animate-progress" : "motion-safe:scale-x-0"}`}
                     onAnimationEnd={() => setActive((n + 1) % features.length)}
                   />
                 )}
