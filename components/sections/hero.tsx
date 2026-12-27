@@ -16,17 +16,15 @@ export function Hero() {
       <div className="wrap relative">
         <div className="max-w-[46rem] pt-14 sm:pt-20 lg:max-w-[54vw] 2xl:max-w-[50rem]">
           <h1>
-            High performance
+            File storage,
             <br />
-            file storage.
+            rebuilt
             <br />
-            On premise.
-            <br />
-            No bloat.
+            for speed.
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg text-pretty text-muted sm:text-xl sm:leading-relaxed lg:max-w-[27rem]">
-            Sharing, versions, office documents and native apps. Open source, from one small server to a Kubernetes
-            cluster.
+            Your files, on your servers, without the bloat. Open source, with native apps, sharing, versions and office
+            documents.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href={site.github}>View on GitHub</ButtonLink>
@@ -39,6 +37,7 @@ export function Hero() {
         <div className="relative mt-14 pb-14 sm:pb-24 lg:mt-16">
           <Shot
             name="web-folder"
+            dark
             alt="The folder Boathouse in the web app, with the menu of a floor plan open"
             width={2400}
             height={1500}
@@ -49,6 +48,7 @@ export function Hero() {
           />
           <Phone
             name="iphone-folder"
+            dark
             alt="The same folder in the iPhone app"
             className="arrive absolute right-0 bottom-4 w-[42%] sm:bottom-10 sm:w-[25%] lg:w-[23%]"
             style={delay(0.8)}

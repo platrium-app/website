@@ -1,8 +1,9 @@
 import type { ComponentProps } from "react"
 
 const looks = {
-  primary: "bg-black text-white hover:bg-blue",
-  secondary: "bg-white text-black shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_black]",
+  primary: "bg-ink text-page hover:bg-blue hover:text-white",
+  secondary:
+    "bg-page text-ink shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-ink)]",
   light: "bg-white text-black hover:bg-white/85",
 }
 
