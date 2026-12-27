@@ -16,7 +16,7 @@ export function Hero() {
       <div className="wrap relative">
         <div className="max-w-[46rem] pt-14 sm:pt-20 lg:max-w-[54vw] 2xl:max-w-[50rem]">
           <h1>
-            File storage,
+            The file server,
             <br />
             rebuilt
             <br />
@@ -47,9 +47,9 @@ export function Hero() {
             style={delay(0.45)}
           />
           <Phone
-            name="iphone-folder"
+            name="iphone-home"
             dark
-            alt="The same folder in the iPhone app"
+            alt="The iPhone app with recent files and the shared drives"
             className="arrive absolute right-0 bottom-4 w-[42%] sm:bottom-10 sm:w-[25%] lg:w-[23%]"
             style={delay(0.8)}
           />

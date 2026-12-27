@@ -1,1 +1,1 @@
-File storage, rebuilt for speed. The logo of Platrium next to the text.
+The file server, rebuilt for speed. The logo of Platrium next to the text.
