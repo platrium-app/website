@@ -129,12 +129,10 @@ export function Upload() {
   return (
     <Stage>
       <div className="mx-auto max-w-[84rem] px-5 py-16 sm:px-10 sm:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-          <h2 className="max-w-[13ch]">A file travels in chunks</h2>
-          <p className="max-w-[26rem] text-lg text-white/65">
-            Platrium cuts every file into chunks of {CHUNK_MB}&nbsp;MB. Try to break this upload.
-          </p>
-        </div>
+        <h2>A file travels in chunks</h2>
+        <p className="mt-6 max-w-[36rem] text-lg text-pretty text-white/65 sm:text-xl">
+          Platrium cuts every file into chunks of {CHUNK_MB}&nbsp;MB. Try to break this upload.
+        </p>
 
         <div ref={ref} className="@container mt-14 sm:mt-20" aria-hidden="true">
           {/* --w is the width of the picture, --t its top, --p the size of the platter, and --px and --py its place. */}

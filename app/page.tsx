@@ -10,10 +10,10 @@ export default function Page() {
         Skip to content
       </a>
       <Header />
-      <main id="main">
+      <main id="main" className="pb-3">
         <Hero />
-        <Upload />
         <Features />
+        <Upload />
       </main>
     </>
   )
