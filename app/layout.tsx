@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${text.variable} ${display.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${text.variable} ${display.variable}`}>
       <body>{children}</body>
     </html>
   )

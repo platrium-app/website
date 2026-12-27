@@ -14,6 +14,7 @@ export function Button({ look = "primary", className, ...rest }: ComponentProps<
   return <button type="button" className={style(look, className)} {...rest} />
 }
 
+/** Opens in a new tab. */
 export function ButtonLink({ look = "primary", className, ...rest }: ComponentProps<"a"> & { look?: Look }) {
-  return <a className={style(look, className)} {...rest} />
+  return <a target="_blank" className={style(look, className)} {...rest} />
 }

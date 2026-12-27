@@ -127,7 +127,7 @@ export function Upload() {
   const complete = phase === "done" || phase === "again"
 
   return (
-    <Stage>
+    <Stage id="uploads">
       <div className="mx-auto max-w-[84rem] px-5 py-16 sm:px-10 sm:py-24">
         <h2>A file travels in chunks</h2>
         <p className="mt-6 max-w-[36rem] text-lg text-pretty text-white/65 sm:text-xl">

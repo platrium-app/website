@@ -69,7 +69,7 @@ export function Features() {
   }, [])
 
   return (
-    <section className="wrap py-20 sm:py-28">
+    <section id="features" className="wrap py-20 sm:py-28">
       <h2>
         Everything you expect.
         <br />

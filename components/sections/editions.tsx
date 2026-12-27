@@ -35,7 +35,7 @@ function Cell({ value }: { value: Value }) {
 
 export function Editions() {
   return (
-    <section className="wrap pt-20 pb-28 sm:pt-28 sm:pb-40">
+    <section id="editions" className="wrap pt-20 pb-28 sm:pt-28 sm:pb-40">
       <h2>
         Real open source.
         <br />

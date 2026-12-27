@@ -104,7 +104,7 @@ export function Deployment() {
   const [chosen, setChosen] = useState(setup.chosen)
 
   return (
-    <section className="wrap pt-8 pb-20 sm:pt-12 sm:pb-28">
+    <section id="deployment" className="scroll-mt-12 wrap pt-8 pb-20 sm:pt-12 sm:pb-28">
       <h2>Customize your deployment</h2>
       <p className="mt-6 max-w-[36rem] text-lg text-pretty text-muted sm:text-xl">
         The same Platrium runs at home, in your server room and at a cloud provider. Pick a start, then exchange any

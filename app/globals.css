@@ -106,7 +106,56 @@
   @apply mx-auto w-full max-w-[86rem] px-5 sm:px-10;
 }
 
+/* See-through over the logo at the top of the page, solid as soon as something scrolls below it. */
+.bar {
+  animation: bar linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 5rem;
+}
+
+.sidebar {
+  @apply m-0 ml-auto h-dvh max-h-none w-80 max-w-[85vw] translate-x-full border-l border-edge bg-page text-ink;
+
+  &::backdrop {
+    @apply bg-black/60 opacity-0;
+  }
+
+  &[open] {
+    @apply translate-x-0;
+
+    @starting-style {
+      @apply translate-x-full;
+    }
+  }
+
+  &[open]::backdrop {
+    @apply opacity-100;
+
+    @starting-style {
+      @apply opacity-0;
+    }
+  }
+}
+
+html {
+  scroll-padding-top: 2rem;
+}
+
+html:has(.sidebar[open]) {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .sidebar,
+  .sidebar::backdrop {
+    transition: 0.35s cubic-bezier(0.7, 0, 0.15, 1) allow-discrete;
+    transition-property: translate, opacity, display, overlay;
+  }
+
   /* The parts of the logo come together once. After that the whole logo turns while scrolling. */
   .join {
     animation: join 0.9s 0.1s cubic-bezier(0.3, 1.25, 0.4, 1) both;
@@ -120,6 +169,13 @@
 
   .arrive {
     animation: arrive 0.9s var(--delay, 0s) var(--ease-snap) both;
+  }
+}
+
+@keyframes bar {
+  to {
+    background-color: var(--color-page);
+    box-shadow: 0 1px var(--color-edge);
   }
 }
 
