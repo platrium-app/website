@@ -10,17 +10,19 @@ const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperti
 export function Hero() {
   return (
     <section className="relative -mt-20 overflow-hidden pt-20">
-      <div className="ring-turn absolute top-136 -right-40 size-120 lg:-top-16 lg:right-[-8vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-2rem-min(58vw,60rem))]">
+      <div className="ring-turn absolute top-128 -right-40 size-120 lg:-top-16 lg:right-[-8vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-2rem-min(58vw,60rem))]">
         <Ring join className="size-full" />
       </div>
       <div className="wrap relative">
         <div className="max-w-[46rem] pt-14 sm:pt-20 lg:max-w-[54vw] 2xl:max-w-[50rem]">
           <h1>
-            File storage.
+            High performance
+            <br />
+            file storage.
+            <br />
+            On premise.
             <br />
             No bloat.
-            <br />
-            Period.
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg text-pretty text-muted sm:text-xl sm:leading-relaxed lg:max-w-[27rem]">
             Sharing, versions, office documents and native apps. Open source, from one small server to a Kubernetes
@@ -34,7 +36,7 @@ export function Hero() {
           </div>
           <p className="mt-4 text-sm text-muted">In development. There is no release yet.</p>
         </div>
-        <div className="relative mt-16 pb-14 sm:pb-24 lg:mt-20">
+        <div className="relative mt-14 pb-14 sm:pb-24 lg:mt-16">
           <Shot
             name="web-folder"
             alt="The folder Boathouse in the web app, with the menu of a floor plan open"
