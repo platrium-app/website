@@ -10,10 +10,10 @@ const step = (at: number, length: number, style?: CSSProperties) =>
 const move = (x: number, y: number): CSSProperties => ({
   translate: `calc(var(--e) * ${x.toFixed(1)}px) calc(var(--e) * ${y.toFixed(1)}px)`,
 })
-const tint = (color: "accent" | "blue"): CSSProperties => ({
-  fill: `color-mix(in srgb, var(--color-${color}) calc(var(--e) * 100%), var(--color-edge))`,
+const tint = (color: string): CSSProperties => ({
+  fill: `color-mix(in srgb, ${color} calc(var(--e) * 100%), var(--color-edge))`,
 })
-const redden = tint("accent")
+const redden = tint("var(--color-accent)")
 const appear: CSSProperties = { opacity: "var(--e)" }
 
 const SIZE = 12
@@ -357,7 +357,7 @@ const changes = [
   { item: 2, at: 0.52 },
 ]
 
-/** Two changes in a drive. Each gets a number, and every device takes over what is new. */
+/** Two changes in a drive. Each raises its generation, and every device takes over what is new. */
 export function Sync() {
   const items = (left: number, top: number, delay: number) => (
     <>
@@ -396,12 +396,12 @@ export function Sync() {
       <rect x="0" y="106" width="92" height="52" className="fill-page stroke-none" />
       {items(0, 106, 0)}
       <Label x={0} y={176}>
-        Change
+        Generation
       </Label>
       {[41, 42, 43].map((number, n) => (
         <g key={number} className="step" style={n ? step(changes[n - 1].at, 0.01, appear) : undefined}>
-          <rect x="54" y="164" width="38" height="16" className="fill-page stroke-none" />
-          <text x="56" y="176" className="fill-ink stroke-none text-[12px] font-medium max-sm:text-[14px]">
+          <rect x="75" y="164" width="30" height="16" className="fill-page stroke-none" />
+          <text x="76" y="176" className="fill-ink stroke-none text-[12px] font-medium max-sm:text-[14px]">
             {number}
           </text>
         </g>
@@ -490,7 +490,7 @@ export function Scale() {
                   width="6"
                   height="6"
                   className="step stroke-none"
-                  style={step(at + 0.1, 0.03, tint(color))}
+                  style={step(at + 0.1, 0.03, tint(color === "blue" ? "#06f" : "var(--color-accent)"))}
                 />
               ))}
             </g>

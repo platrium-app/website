@@ -69,8 +69,8 @@ const topics = [
   },
   {
     name: "File Syncing",
-    title: "One number per drive",
-    text: "Every change raises the number of its drive and marks what changed with it. An app only asks for what came after the number it knows.",
+    title: "One generation per drive",
+    text: "Every change raises the generation of its drive, a number that is also saved with whatever changed. An app only asks for what is newer than the generation it knows.",
     points: [
       ["No log to read", "A file that was saved 500 times is still one entry."],
       ["No gaps", "Changes in a drive are saved one after the other, so none is missed."],
