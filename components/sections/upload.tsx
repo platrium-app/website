@@ -2,64 +2,82 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { Button } from "@/components/ui/button"
-import { quarter } from "@/components/ui/ring"
+import { field, Ring, ringBox } from "@/components/ui/ring"
 import { Stage } from "@/components/ui/stage"
 
 const COLUMNS = 8
-const PIECES = 48
-const PIECE_MB = 4
-const IN_FLIGHT = 7
+const ROWS = 6
+const CHUNKS = COLUMNS * ROWS
+const CHUNK_MB = 4
+const TRACKS = 4
+const SECTORS = CHUNKS / TRACKS
+
+/** A chunk leaves every STEP milliseconds and takes FLIGHT, so many are on their way at once. */
+const STEP = 45
+const FLIGHT = 650
+const IN_FLIGHT = Math.ceil(FLIGHT / STEP)
 
 type Phase = "waiting" | "sending" | "cut" | "done" | "again"
 
 const facts: { title: string; text: string; phases: Phase[] }[] = [
   {
     title: "Straight to your storage",
-    text: "Your server only hands out addresses. The file itself never passes through it.",
+    text: "Many chunks travel at once. Your server only hands out addresses, the file itself never passes through it.",
     phases: ["waiting", "sending", "done"],
   },
   {
     title: "A broken upload continues",
-    text: "Pieces that have arrived aren’t sent again.",
+    text: "Chunks that have arrived aren’t sent again.",
     phases: ["cut"],
   },
   {
-    title: "The same piece is stored once",
-    text: "Each piece is named after its content, so a second copy takes no extra space.",
+    title: "The same chunk is stored once",
+    text: "Each chunk is named after its content, so a second copy takes no extra space.",
     phases: ["again"],
   },
 ]
 
-/** Where a piece is in the grid, and how it is turned. Four of them make a ring. */
-function place(n: number) {
-  const column = n % COLUMNS
-  const row = Math.floor(n / COLUMNS)
-  const turn = row % 2 ? (column % 2 ? 90 : 180) : column % 2 ? 0 : 270
-  return { gridColumn: column + 1, gridRow: row + 1, rotate: `${turn}deg` }
-}
+/** Each chunk is a square of the picture and a field on the platter. They leave from all over the picture. */
+const chunks = Array.from({ length: CHUNKS }, (_, n) => {
+  const cell = (n * 7) % CHUNKS
+  const track = n % TRACKS
+  const sector = Math.floor(n / TRACKS)
+  const inRed = sector < SECTORS / 4
+  const outer = inRed ? 192 : 177
+  const height = (outer - 72) / TRACKS
+  const from = (sector * 360) / SECTORS
+  const to = ((sector + 1) * 360) / SECTORS
+  const middle = ((from + to) / 2 - 90) * (Math.PI / 180)
+  const radius = 72 + (track + 0.5) * height
+  return {
+    column: cell % COLUMNS,
+    row: Math.floor(cell / COLUMNS),
+    inRed,
+    d: field(
+      72 + track * height + (track ? 1 : 0),
+      72 + (track + 1) * height - (track < TRACKS - 1 ? 1 : 0),
+      from,
+      to,
+      [sector % 3 === 0 ? 4 : 1, sector % 3 === 2 ? 4 : 1],
+    ),
+    // Where the middle of the field is on the platter, from 0 to 1.
+    x: ((radius * Math.cos(middle) + 196) / 392).toFixed(4),
+    y: ((radius * Math.sin(middle) + 196) / 392).toFixed(4),
+  }
+})
 
-function Piece({ n, className, style }: { n: number; className: string; style?: CSSProperties }) {
-  const { rotate, ...cell } = place(n)
-  return (
-    <span className={className} style={{ ...cell, ...style }}>
-      <svg viewBox="0 0 100 100" className="block size-full" style={{ rotate }}>
-        <path d={quarter} />
-      </svg>
-    </span>
-  )
-}
-
-const grid = "grid w-(--grid) grid-cols-8"
-
-const outlines = Array.from({ length: PIECES }, (_, n) => (
-  <Piece key={`outline-${n}`} n={n} className="aspect-square fill-white/10" />
-))
+/** The part of the picture, which covers all squares, that one square shows. */
+const picture = (column: number, row: number): CSSProperties => ({
+  backgroundImage: "url(/shots/boathouse.webp)",
+  backgroundSize: "auto calc(var(--w) * 0.75)",
+  backgroundPosition: `calc(var(--w) * ${-0.0625 - column / COLUMNS}) calc(var(--w) * ${-row / COLUMNS})`,
+})
 
 export function Upload() {
   const ref = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>("waiting")
   const [sent, setSent] = useState(0)
-  const arrived = phase === "sending" ? Math.max(0, sent - IN_FLIGHT) : Math.min(sent, PIECES)
+  const arrived = phase === "sending" ? Math.max(0, sent - IN_FLIGHT) : Math.min(sent, CHUNKS)
 
   useEffect(() => {
     const seen = new IntersectionObserver(
@@ -76,8 +94,8 @@ export function Upload() {
 
   useEffect(() => {
     if (phase !== "sending") return
-    if (arrived >= PIECES) return setPhase("done")
-    const next = setTimeout(() => setSent(sent + 1), 130)
+    if (arrived >= CHUNKS) return setPhase("done")
+    const next = setTimeout(() => setSent(sent + 1), STEP)
     return () => clearTimeout(next)
   }, [phase, sent, arrived])
 
@@ -100,47 +118,72 @@ export function Upload() {
 
   const status = {
     waiting: "Ready to send.",
-    sending: "Sending the pieces.",
-    cut: `Connection lost. ${arrived} pieces have arrived, and they stay.`,
+    sending: "Sending the chunks.",
+    cut: `Connection lost. ${arrived} chunks have arrived, and they stay.`,
     done: "Everything has arrived.",
-    again: "Your storage has all the pieces already, so nothing was sent.",
+    again: "Your storage has all the chunks already, so nothing was sent.",
   }[phase]
+
+  const complete = phase === "done" || phase === "again"
 
   return (
     <Stage>
       <div className="mx-auto max-w-[84rem] px-5 py-16 sm:px-10 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-          <h2 className="max-w-[13ch]">A file travels in pieces</h2>
+          <h2 className="max-w-[13ch]">A file travels in chunks</h2>
           <p className="max-w-[26rem] text-lg text-white/65">
-            Platrium cuts every file into pieces of {PIECE_MB}&nbsp;MB. Try to break this upload.
+            Platrium cuts every file into chunks of {CHUNK_MB}&nbsp;MB. Try to break this upload.
           </p>
         </div>
 
-        <div
-          ref={ref}
-          className="@container relative mt-14 [--grid:min(100cqw,19rem)] [--x:0px] [--y:calc(-0.75*var(--grid)-7rem)] sm:mt-20 md:[--grid:36cqw] md:[--x:calc(var(--grid)-100cqw)] md:[--y:0px]"
-        >
-          <div className="flex flex-col items-center gap-28 md:flex-row md:justify-between md:gap-0" aria-hidden="true">
-            <div className={grid}>{outlines}</div>
-            <div className={`${grid} relative z-10`}>
-              {outlines}
-              {Array.from({ length: PIECES }, (_, n) => (
-                <Piece
-                  key={n}
-                  n={n}
-                  className={`aspect-square transition-transform duration-900 ease-in-out motion-reduce:transition-none ${n % 2 && !(Math.floor(n / COLUMNS) % 2) ? "fill-red" : "fill-blue"}`}
-                  style={{ transform: n < sent ? "none" : "translate(var(--x), var(--y))" }}
-                />
-              ))}
+        <div ref={ref} className="@container mt-14 sm:mt-20" aria-hidden="true">
+          {/* --w is the width of the picture, --t its top, --p the size of the platter, and --px and --py its place. */}
+          <div className="relative h-[calc(var(--py)+var(--p))] [--p:84cqw] [--px:8cqw] [--py:calc(75cqw+4rem)] [--t:0px] [--w:100cqw] md:[--p:40cqw] md:[--px:60cqw] md:[--py:0px] md:[--t:3.25cqw] md:[--w:44cqw]">
+            {chunks.map((chunk, n) => {
+              const place: CSSProperties = {
+                left: `calc(var(--w) * ${chunk.column / COLUMNS})`,
+                top: `calc(var(--t) + var(--w) * ${chunk.row / COLUMNS})`,
+                ...picture(chunk.column, chunk.row),
+              }
+              const size = "absolute size-[calc(var(--w)/8-2px)] rounded-[3px]"
+              return (
+                <div key={n}>
+                  <div className={`${size} opacity-20`} style={place} />
+                  <div
+                    className={`${size} z-10 motion-reduce:transition-none`}
+                    style={{
+                      ...place,
+                      transition: `transform ${FLIGHT}ms cubic-bezier(0.5, 0, 0.3, 1), opacity 120ms ${n < sent ? FLIGHT - 120 : 0}ms`,
+                      ...(n < sent && {
+                        opacity: 0,
+                        transform: `translate(calc(var(--px) + var(--p) * ${chunk.x} - var(--w) * ${(chunk.column + 0.5) / COLUMNS}), calc(var(--py) - var(--t) + var(--p) * ${chunk.y} - var(--w) * ${(chunk.row + 0.5) / COLUMNS})) scale(0.45)`,
+                      }),
+                    }}
+                  />
+                </div>
+              )
+            })}
+            <div className="absolute top-(--py) left-(--px) size-(--p)">
+              <svg viewBox={ringBox} className="size-full">
+                {chunks.map((chunk, n) => (
+                  <g key={n}>
+                    <path d={chunk.d} className="fill-white/10" />
+                    <path
+                      d={chunk.d}
+                      className={`${chunk.inRed ? "fill-red" : "fill-blue"} motion-reduce:transition-none`}
+                      style={{
+                        opacity: n < sent ? 1 : 0,
+                        transition: `opacity 150ms ${n < sent ? FLIGHT - 150 : 0}ms`,
+                      }}
+                    />
+                  </g>
+                ))}
+              </svg>
+              <div className={`absolute inset-0 transition-opacity duration-500 ${complete ? "" : "opacity-0"}`}>
+                <Ring className="size-full" />
+              </div>
             </div>
           </div>
-          <div className="absolute inset-0 grid place-items-center" aria-hidden="true">
-            <div
-              className={`h-20 w-px border-l-2 border-dashed md:h-px md:w-[20cqw] md:border-t-2 md:border-l-0 ${phase === "cut" ? "border-red" : "border-white/25"}`}
-            />
-          </div>
-          <p className="absolute -top-8 left-0 text-sm text-white/65 max-md:hidden">Your phone</p>
-          <p className="absolute -top-8 left-[64cqw] text-sm text-white/65 max-md:hidden">Your storage</p>
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
@@ -155,11 +198,11 @@ export function Upload() {
           <dl className="flex gap-10 tabular-nums">
             <div>
               <dt className="text-sm text-white/65">Through your server</dt>
-              <dd className="font-display text-2xl tracking-tight">{Math.min(sent, PIECES)} addresses</dd>
+              <dd className="font-display text-2xl tracking-tight">{Math.min(sent, CHUNKS)} addresses</dd>
             </div>
             <div>
               <dt className="text-sm text-white/65">To your storage</dt>
-              <dd className="font-display text-2xl tracking-tight">{arrived * PIECE_MB} MB</dd>
+              <dd className="font-display text-2xl tracking-tight">{arrived * CHUNK_MB} MB</dd>
             </div>
           </dl>
         </div>
@@ -177,7 +220,7 @@ export function Upload() {
         </ul>
         <p className="mt-12 max-w-[44rem] text-sm text-white/65">
           This is how it works with Amazon S3 and compatible storage. If your files are on the server’s own disk, the
-          server sends and receives the pieces itself.
+          server sends and receives the chunks itself.
         </p>
       </div>
     </Stage>

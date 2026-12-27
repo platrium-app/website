@@ -1,8 +1,8 @@
 export const site = {
   url: "https://platrium.org",
-  title: "Platrium: your files, on your own servers",
+  title: "Platrium: file storage without the bloat",
   description:
-    "An open source file platform with a web app and native apps for iPhone, iPad, Mac and Android. Your files show up in the file app your device already has.",
+    "Open source file storage with sharing, versions, office documents and native apps for iPhone, iPad, Mac and Android. Runs on one small server or a Kubernetes cluster.",
   github: "https://github.com/platrium-app/platrium",
   docs: "https://docs.platrium.org",
 }

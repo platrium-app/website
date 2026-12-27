@@ -9,14 +9,21 @@ const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperti
 export function Hero() {
   return (
     <section className="relative -mt-20 overflow-hidden pt-20">
-      <div className="ring-turn absolute top-112 -right-40 size-120 lg:-top-16 lg:right-[-17vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-8.75rem-min(58vw,60rem))]">
+      <div className="ring-turn absolute top-136 -right-40 size-120 lg:-top-16 lg:right-[-8vw] lg:size-[58vw] lg:max-h-[60rem] lg:max-w-[60rem] 2xl:right-[calc(50vw-2rem-min(58vw,60rem))]">
         <Ring join className="size-full" />
       </div>
       <div className="wrap relative">
         <div className="max-w-[46rem] pt-14 sm:pt-20 lg:max-w-[54vw] 2xl:max-w-[50rem]">
-          <h1>Your files, on your own servers</h1>
+          <h1>
+            File storage.
+            <br />
+            No bloat.
+            <br />
+            Period.
+          </h1>
           <p className="mt-6 max-w-[34rem] text-lg text-pretty text-muted sm:text-xl sm:leading-relaxed lg:max-w-[27rem]">
-            Open source file storage with native apps. It shows up in the file app your device already has.
+            Sharing, versions, office documents and native apps. Open source, from one small server to a Kubernetes
+            cluster.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href={site.github}>View on GitHub</ButtonLink>
