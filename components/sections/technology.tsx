@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
 import { site } from "@/app/site"
 import { Api, Chunks, Scale, Sdk, Streaming, Sync, Transfers, VirtualDrive } from "@/components/sections/tech-drawings"
 import { Arrow } from "@/components/ui/arrow"
-import { Crossing } from "@/components/ui/crossing"
 
 const topics = [
   {
@@ -143,7 +142,7 @@ export function Technology() {
   }
 
   return (
-    <section id="technology" className="wrap scroll-mt-12 pt-8 pb-28 sm:pt-12 sm:pb-40">
+    <section id="technology" className="wrap scroll-mt-12 pt-8 pb-20 sm:pt-12 sm:pb-28">
       <h2>
         For those who read
         <br />
@@ -153,13 +152,13 @@ export function Technology() {
         Built with Go, Rust, GraphQL, React, Swift and Kotlin. This is what keeps it fast, and your storage small.
       </p>
 
-      <Crossing at={[0, 100]} className="mt-16 sm:mt-28">
+      <div className="mt-12 border border-edge sm:mt-16">
         <div ref={ref} className={visible ? "" : "**:[animation-play-state:paused]!"}>
           <div
             role="tablist"
             aria-label="Technology"
             onKeyDown={onKeyDown}
-            className="grid grid-cols-2 gap-px bg-edge p-px sm:grid-cols-4 lg:grid-cols-8"
+            className="grid grid-cols-2 gap-px border-b border-edge bg-edge sm:grid-cols-4 lg:grid-cols-8"
           >
             {topics.map(({ name }, n) => (
               <button
@@ -222,7 +221,7 @@ export function Technology() {
             ))}
           </div>
         </div>
-      </Crossing>
+      </div>
     </section>
   )
 }

@@ -2,13 +2,20 @@
 
 import { useEffect, useId, useRef, useState } from "react"
 import { Phone } from "@/components/ui/phone"
-import { Shot, ShotImage } from "@/components/ui/shot"
+import { Shot as Picture, ShotImage } from "@/components/ui/shot"
 
-const features = [
+type Shot = { name: string; width: number; height: number }
+
+/** Without a `shot`, the phones are shown. */
+const features: { title: string; text: string; shot?: Shot; phone?: string }[] = [
   {
     title: "Office integration",
     text: "Connect an office editor that speaks WOPI, and people edit documents right in the browser.",
     shot: { name: "web-office", width: 900, height: 760 },
+  },
+  {
+    title: "Native apps",
+    text: "Your drives show up in Finder on the Mac, and in the Files app on iPhone, iPad and Android.",
   },
   {
     title: "Shared files & drives",
@@ -36,10 +43,10 @@ const features = [
 const RADIUS = 26
 
 /** As large as in the app, or as large as fits into the container. */
-function Window({ shot }: { shot: (typeof features)[number]["shot"] }) {
+function Window({ shot }: { shot: Shot }) {
   const { name, width, height } = shot
   return (
-    <Shot
+    <Picture
       dark
       name={name}
       alt=""
@@ -90,7 +97,12 @@ export function Features() {
               key={title}
               className={`absolute inset-0 flex items-center justify-center transition duration-500 ease-out motion-reduce:transition-none ${n === active ? "" : "scale-97 opacity-0"}`}
             >
-              {phone ? (
+              {!shot ? (
+                <div className="flex items-start gap-[5cqw]">
+                  <Phone dark name="iphone-home" alt="" className="w-[min(36cqw,38cqh)]" />
+                  <Phone dark android name="android-home" alt="" className="mt-[7cqh] w-[min(36cqw,38cqh)]" />
+                </div>
+              ) : phone ? (
                 <>
                   <div className="absolute top-[7cqh] left-[5cqw]">
                     <Window shot={shot} />
