@@ -6,7 +6,6 @@
   --color-black: #000;
   --color-page: light-dark(#fff, #000);
   --color-ink: light-dark(#000, #fff);
-  --color-stage: light-dark(#000, #15171b);
   --color-muted: light-dark(#565c66, #a3a9b4);
   --color-edge: light-dark(#b9c0cb, #4a505b);
   --color-blue: #06f;
@@ -15,11 +14,11 @@
   --color-accent: #e3132f;
   --font-sans: var(--inter), system-ui, sans-serif;
   --font-display: var(--grotesk), system-ui, sans-serif;
-  --radius-stage: 2rem;
   --shadow-float:
     0 0 0 1px light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.16)), 0 2px 4px rgb(0 0 0 / 0.04),
     0 24px 60px -12px light-dark(rgb(0 20 60 / 0.28), rgb(0 0 0 / 0.8));
   --animate-progress: progress 3s linear both;
+  --animate-topic: progress 10s linear both;
   --animate-light: light 6s infinite both;
   --animate-move: move 5s cubic-bezier(0.7, 0, 0.15, 1) infinite alternate both;
   --animate-serve: serve 7.5s infinite both;
@@ -161,7 +160,23 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
+/* The time in a drawing, from 0 to 1. See tech-drawings.tsx. */
+@property --t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.step {
+  --p: clamp(0, (var(--t) - var(--at)) / var(--for), 1);
+  --e: calc(var(--p) * var(--p) * (3 - 2 * var(--p)));
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .clock {
+    animation: clock 5s linear infinite alternate;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -214,6 +229,17 @@ html:has(dialog[open]) {
 @keyframes progress {
   from {
     transform: scaleX(0);
+  }
+}
+
+@keyframes clock {
+  0%,
+  4% {
+    --t: 0;
+  }
+  92%,
+  100% {
+    --t: 1;
   }
 }
 

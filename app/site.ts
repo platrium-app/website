@@ -8,3 +8,11 @@ export const site = {
   releases: "https://github.com/platrium-app/platrium/releases",
   docs: "https://docs.platrium.org",
 }
+
+/** The parts of the page that the menu and the footer link to. */
+export const sections = [
+  ["Features", "#features"],
+  ["Deployment", "#deployment"],
+  ["Editions", "#editions"],
+  ["Technology", "#technology"],
+]

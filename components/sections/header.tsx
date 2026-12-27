@@ -1,14 +1,7 @@
-import { site } from "@/app/site"
+import { sections, site } from "@/app/site"
 import { Dialog } from "@/components/ui/dialog"
 import { Ring } from "@/components/ui/ring"
 import { Star } from "@/components/ui/star"
-
-const sections = [
-  ["Features", "#features"],
-  ["Deployment", "#deployment"],
-  ["Editions", "#editions"],
-  ["Uploads", "#uploads"],
-]
 
 export function Header() {
   return (
