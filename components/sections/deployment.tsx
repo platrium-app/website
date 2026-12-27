@@ -56,7 +56,7 @@ const setups = [
     name: "Cloud provider",
     text: "Many organizations on one cluster. Each has its own people, files and sign-in.",
     chosen: ["PostgreSQL", "Ceph", "Redis or Valkey", "Amazon DynamoDB"],
-    users: ["Org A", "Org B", "Org C", "Org D"],
+    users: ["Customer A", "Customer B", "Customer C", "Customer D"],
     programs: ["Platrium Engine", "Platrium Worker"],
     platform: "Kubernetes" as const,
     cluster: true,
