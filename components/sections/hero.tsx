@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react"
 import { site } from "@/app/site"
 import { ButtonLink } from "@/components/ui/button"
+import { Phone } from "@/components/ui/phone"
 import { Ring } from "@/components/ui/ring"
 import { Shot } from "@/components/ui/shot"
 
@@ -44,13 +45,10 @@ export function Hero() {
             className="arrive w-[165%] max-w-none rounded-2xl sm:w-full lg:w-[86%]"
             style={delay(0.45)}
           />
-          <Shot
-            name="web-share"
-            alt="Sharing the folder: Nora is its admin, Tom and Ines can edit"
-            width={1152}
-            height={1152}
-            loading="eager"
-            className="arrive absolute right-0 bottom-4 w-[58%] rounded-[4.6%] sm:bottom-10 sm:w-[36%] lg:w-[31%]"
+          <Phone
+            name="iphone-folder"
+            alt="The same folder in the iPhone app"
+            className="arrive absolute right-0 bottom-4 w-[42%] sm:bottom-10 sm:w-[25%] lg:w-[23%]"
             style={delay(0.8)}
           />
         </div>
