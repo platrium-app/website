@@ -1,3 +1,4 @@
+import { Deployment } from "@/components/sections/deployment"
 import { Features } from "@/components/sections/features"
 import { Header } from "@/components/sections/header"
 import { Hero } from "@/components/sections/hero"
@@ -13,6 +14,7 @@ export default function Page() {
       <main id="main" className="pb-3">
         <Hero />
         <Features />
+        <Deployment />
         <Upload />
       </main>
     </>

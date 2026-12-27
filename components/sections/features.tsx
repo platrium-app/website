@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useId, useRef, useState } from "react"
+import { Phone } from "@/components/ui/phone"
 import { Shot, ShotImage } from "@/components/ui/shot"
 
 const features = [
@@ -10,14 +11,15 @@ const features = [
     shot: { name: "web-office", width: 900, height: 760 },
   },
   {
-    title: "Sharing and Shared Drives",
+    title: "Shared files & drives",
     text: "Add people and groups, or send a link with an end date. A Shared Drive belongs to everyone in it.",
     shot: { name: "web-share", width: 576, height: 576 },
   },
   {
-    title: "Search everywhere",
-    text: "Press ⌘K and type a part of the name. Narrow it down by type, date, place or owner.",
+    title: "Ultrafast search",
+    text: "Type a part of the name, on the web or your phone. Narrow it down by type, date, place or owner.",
     shot: { name: "web-search", width: 672, height: 558 },
+    phone: "iphone-search",
   },
   {
     title: "Single Sign-On",
@@ -25,7 +27,7 @@ const features = [
     shot: { name: "web-login", width: 384, height: 490 },
   },
   {
-    title: "Version history",
+    title: "Auto version history",
     text: "Every change keeps the version before it. Name the ones that matter, and they stay.",
     shot: { name: "web-versions", width: 448, height: 338 },
   },
@@ -73,7 +75,7 @@ export function Features() {
         None of the baggage.
       </h2>
       <p className="mt-6 max-w-[36rem] text-lg text-pretty text-muted sm:text-xl">
-        What people love and what companies need, on a modern foundation.
+        What people love and what companies need. Multi-tenant from the ground up, and built for cloud providers too.
       </p>
 
       <div
@@ -85,12 +87,26 @@ export function Features() {
           aria-hidden="true"
         >
           <ShotImage dark name="wallpaper" alt="" className="absolute inset-0 size-full object-cover" />
-          {features.map(({ title, shot }, n) => (
+          {features.map(({ title, shot, phone }, n) => (
             <div
               key={title}
               className={`absolute inset-0 flex items-center justify-center transition duration-500 ease-out motion-reduce:transition-none ${n === active ? "" : "scale-97 opacity-0"}`}
             >
-              <Window shot={shot} />
+              {phone ? (
+                <>
+                  <div className="absolute top-[7cqh] left-[5cqw]">
+                    <Window shot={shot} />
+                  </div>
+                  <Phone
+                    dark
+                    name={phone}
+                    alt=""
+                    className="absolute right-[5cqw] bottom-[5cqh] w-[min(34cqw,34cqh)]"
+                  />
+                </>
+              ) : (
+                <Window shot={shot} />
+              )}
             </div>
           ))}
         </div>
