@@ -1,4 +1,5 @@
 import { Deployment } from "@/components/sections/deployment"
+import { Editions } from "@/components/sections/editions"
 import { Features } from "@/components/sections/features"
 import { Header } from "@/components/sections/header"
 import { Hero } from "@/components/sections/hero"
@@ -11,11 +12,12 @@ export default function Page() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="overflow-x-clip pb-3">
+      <main id="main" className="overflow-x-clip">
         <Hero />
         <Features />
         <Deployment />
         <Upload />
+        <Editions />
       </main>
     </>
   )

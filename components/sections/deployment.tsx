@@ -111,7 +111,7 @@ export function Deployment() {
         part.
       </p>
 
-      <Crossing columns={facts.length} className="mt-16 sm:mt-28">
+      <Crossing stacks at={[0, 100 / 3, 200 / 3, 100]} className="mt-16 sm:mt-28">
         <dl className="grid lg:grid-cols-3">
           {facts.map(({ title, text, Drawing }) => (
             <div
