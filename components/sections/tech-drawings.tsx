@@ -10,9 +10,10 @@ const step = (at: number, length: number, style?: CSSProperties) =>
 const move = (x: number, y: number): CSSProperties => ({
   translate: `calc(var(--e) * ${x.toFixed(1)}px) calc(var(--e) * ${y.toFixed(1)}px)`,
 })
-const redden: CSSProperties = {
-  fill: "color-mix(in srgb, var(--color-accent) calc(var(--e) * 100%), var(--color-edge))",
-}
+const tint = (color: "accent" | "blue"): CSSProperties => ({
+  fill: `color-mix(in srgb, var(--color-${color}) calc(var(--e) * 100%), var(--color-edge))`,
+})
+const redden = tint("accent")
 const appear: CSSProperties = { opacity: "var(--e)" }
 
 const SIZE = 12
@@ -27,12 +28,14 @@ function Drawing({ children }: { children: ReactNode }) {
   )
 }
 
-function Label({ x, y, middle, children }: { x: number; y: number; middle?: boolean; children: ReactNode }) {
+type LabelProps = { x: number; y: number; middle?: boolean; end?: boolean; children: ReactNode }
+
+function Label({ x, y, middle, end, children }: LabelProps) {
   return (
     <text
       x={x}
       y={y}
-      textAnchor={middle ? "middle" : "start"}
+      textAnchor={middle ? "middle" : end ? "end" : "start"}
       className="fill-muted stroke-none text-[12px] max-sm:text-[14px]"
     >
       {children}
@@ -111,7 +114,7 @@ export function Chunks() {
         Only 4 chunks are new
       </Label>
       <Label x={190} y={13}>
-        Your storage
+        Configured Storage
       </Label>
       <Box x={190} y={22} w={210} h={198} />
       {[22, 148].map((top) => (
@@ -146,15 +149,15 @@ export function Chunks() {
   )
 }
 
-/** The engine hands out addresses, and the chunks go to the storage on many lanes. */
+/** The engine hands out presigned URLs (blue), and the chunks go to the storage on many lanes. */
 export function Transfers() {
   return (
     <Drawing>
       <Label x={0} y={250}>
         Your device
       </Label>
-      <Label x={308} y={250}>
-        Your storage
+      <Label x={400} y={250} end>
+        Configured Storage
       </Label>
       <Box x={0} y={120} w={92} h={112} />
       <Box x={308} y={120} w={92} h={112} />
@@ -164,14 +167,14 @@ export function Transfers() {
       </Label>
       <path d="M138 30.5H46.5V120" strokeDasharray="4 4" />
       {count(3).map((n) => (
-        <g key={n} className="step" style={step(n * 0.05, 0.1, move(-89, 0))}>
+        <g key={n} className="step" style={step(n * 0.06, 0.12, move(-88, 0))}>
           <rect
-            x="132"
-            y="28"
-            width="5"
-            height="5"
-            className="step fill-accent stroke-none"
-            style={step(0.1 + n * 0.05, 0.1, { ...move(0, 84), opacity: "calc((1 - var(--p)) * 8)" })}
+            x="130"
+            y="26"
+            width="9"
+            height="9"
+            className="step fill-blue stroke-none"
+            style={step(0.12 + n * 0.06, 0.12, { ...move(0, 84), opacity: "calc((1 - var(--p)) * 8)" })}
           />
         </g>
       ))}
@@ -205,8 +208,8 @@ export function Sdk() {
       ))}
       <path d="M200 117.5H308" />
       <Box x={308} y={61} w={92} h={112} />
-      <Label x={308} y={191}>
-        Your storage
+      <Label x={400} y={191} end>
+        Configured Storage
       </Label>
       {count(20).map((n) => {
         const y = 25 + (n % 5) * 46
@@ -241,43 +244,55 @@ export function Sdk() {
 }
 
 const watched = [0, 1, 2, 3, 12, 13, 14, 15, 16]
+const fetched = (turn: number) => turn * 0.07 + (turn > 3 ? 0.2 : 0)
 
-/** A film of 20 chunks. Somebody watches the start and skips ahead, and only those chunks are fetched. */
+/** A film of 20 chunks. Somebody watches the start and skips ahead. Only those chunks are fetched, and then stitched. */
 export function Streaming() {
   const x = (n: number) => 24 + n * 18
   return (
     <Drawing>
-      <Box x={0} y={0} w={400} h={144} />
+      <Box x={0} y={0} w={400} h={132} />
       <Label x={12} y={19}>
         Holiday.mp4
       </Label>
       <path d="M0 28.5H400" />
-      <path d="M191 52V84L217 68Z" className="fill-edge stroke-none" />
-      <Box x={0} y={210} w={400} h={50} />
+      <path d="M191 46V78L217 62Z" className="fill-edge stroke-none" />
+      <Box x={0} y={192} w={400} h={68} />
+      <Label x={12} y={211}>
+        Remote Storage
+      </Label>
+      <path d="M0 220.5H400" />
       {count(20).map((n) => (
         <g key={n}>
-          <Place x={x(n)} y={112} />
-          <Chunk x={x(n)} y={229} />
+          <Place x={x(n)} y={101} />
+          <Chunk x={x(n)} y={234} />
         </g>
       ))}
       {watched.map((n, turn) => (
-        <Chunk
-          key={n}
-          x={x(n)}
-          y={229}
-          style={step(turn * 0.07 + (turn > 3 ? 0.2 : 0), 0.16, { ...move(0, -117), ...redden })}
-        />
+        <g key={n}>
+          <Chunk x={x(n)} y={234} style={step(fetched(turn), 0.16, { ...move(0, -133), ...redden })} />
+          {watched[turn - 1] === n - 1 && (
+            <rect
+              x={x(n) - 7}
+              y="101"
+              width="8"
+              height={SIZE}
+              className="step fill-accent stroke-none"
+              style={step(fetched(turn) + 0.16, 0.03, appear)}
+            />
+          )}
+        </g>
       ))}
       <g className="step" style={step(0.12, 0.24, move(56, 0))}>
         <g className="step" style={step(0.4, 0.06, move(160, 0))}>
           <g className="step" style={step(0.6, 0.34, move(74, 0))}>
-            <path d="M24 104V132" className="stroke-ink stroke-2" />
+            <path d="M24 93V121" className="stroke-ink stroke-2" />
           </g>
         </g>
       </g>
-      <Box x={0} y={162} w={400} h={30} className="fill-page" />
-      <Label x={200} y={181} middle>
-        Service worker
+      <Box x={0} y={147} w={400} h={30} className="fill-page" />
+      <Label x={200} y={166} middle>
+        Rust SDK in a service worker
       </Label>
     </Drawing>
   )
@@ -289,16 +304,16 @@ const files = ["Contract.docx", "Floor plan.pdf", "Holiday.mp4", "Budget.xlsx", 
 export function VirtualDrive() {
   return (
     <Drawing>
-      <Box x={0} y={0} w={246} h={260} />
+      <Box x={0} y={0} w={236} h={260} />
       <Label x={12} y={19}>
         Finder
       </Label>
-      <path d="M0 28.5H246" />
-      <Box x={290} y={0} w={110} h={260} />
-      <Label x={302} y={19}>
-        Your storage
+      <path d="M0 28.5H236" />
+      <Box x={260} y={0} w={140} h={260} />
+      <Label x={330} y={19} middle>
+        Configured Storage
       </Label>
-      <path d="M290 28.5H400" />
+      <path d="M260 28.5H400" />
       {files.map((name, row) => {
         const y = 45 + row * 46
         const opens = { 1: 0.02, 3: 0.52 }[row]
@@ -308,7 +323,7 @@ export function VirtualDrive() {
               <rect
                 x="1"
                 y={y - 13}
-                width="244"
+                width="234"
                 height="38"
                 className="step fill-ink/10 stroke-none"
                 style={step(opens, 0.05, appear)}
@@ -319,13 +334,13 @@ export function VirtualDrive() {
             </Label>
             {count(5).map((n) => (
               <g key={n}>
-                <Place x={138 + n * STEP} y={y} />
-                <Chunk x={299 + n * STEP} y={y} />
+                <Place x={130 + n * STEP} y={y} />
+                <Chunk x={284 + n * STEP} y={y} />
                 {opens !== undefined && (
                   <Chunk
-                    x={299 + n * STEP}
+                    x={284 + n * STEP}
                     y={y}
-                    style={step(opens + 0.06 + n * 0.045, 0.2, { ...move(-161, 0), ...redden })}
+                    style={step(opens + 0.06 + n * 0.045, 0.2, { ...move(-154, 0), ...redden })}
                   />
                 )}
               </g>
@@ -444,7 +459,7 @@ const joins = [-0.1, -0.02, 0.12, 0.28, 0.44]
 
 /** Engines and workers join one after the other, and get their share at once. */
 export function Scale() {
-  const row = (name: string, source: string, top: number, late: number) => (
+  const row = (name: string, source: string, top: number, late: number, color: "accent" | "blue") => (
     <g transform={`translate(0 ${top})`}>
       {joins.map((joins, n) => {
         const x = n * 82
@@ -454,7 +469,13 @@ export function Scale() {
           <g key={n}>
             <path d={`M${x + 36.5} 28V64`} strokeDasharray="4 4" />
             {turns.map((at) => (
-              <Chunk key={at} x={x + 30} y={8} className="fill-accent" style={step(at, 0.12, move(0, 76))} />
+              <Chunk
+                key={at}
+                x={x + 30}
+                y={8}
+                className={color === "blue" ? "fill-blue" : "fill-accent"}
+                style={step(at, 0.12, move(0, 76))}
+              />
             ))}
             <Box x={x} y={64} w={72} h={50} className="fill-page" />
             <g className="step" style={step(at, 0.05, appear)}>
@@ -469,7 +490,7 @@ export function Scale() {
                   width="6"
                   height="6"
                   className="step stroke-none"
-                  style={step(at + 0.1, 0.03, redden)}
+                  style={step(at + 0.1, 0.03, tint(color))}
                 />
               ))}
             </g>
@@ -484,8 +505,8 @@ export function Scale() {
   )
   return (
     <Drawing>
-      {row("Engine", "Requests", 0, 0)}
-      {row("Worker", "Jobs", 146, 0.02)}
+      {row("Engine", "Requests", 0, 0, "blue")}
+      {row("Worker", "Jobs (e.g. Storage Events, Notifications)", 146, 0.02, "accent")}
     </Drawing>
   )
 }

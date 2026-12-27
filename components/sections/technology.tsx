@@ -7,7 +7,7 @@ import { Arrow } from "@/components/ui/arrow"
 
 const topics = [
   {
-    name: "Chunks",
+    name: "Deduplication",
     title: "The same chunk is stored once",
     text: "Platrium cuts every file into chunks of 4 MB and names each one by the SHA-256 hash of its content. That is content-addressable storage.",
     points: [
@@ -19,9 +19,21 @@ const topics = [
     Drawing: Chunks,
   },
   {
+    name: "Virtual Files",
+    title: "All your files, none of the space",
+    text: "Finder and the Files app list everything in your drives. The content of a file comes when you open it, chunk by chunk.",
+    points: [
+      ["Part of the system", "It uses Apple’s File Provider, so there is no kernel extension."],
+      ["On Android as well", "Your drives are in the file picker, for every app."],
+      ["Works through bad Wi-Fi", "Changes wait on your device until the server has them."],
+    ],
+    docs: "architecture/darwin/fsextension",
+    Drawing: VirtualDrive,
+  },
+  {
     name: "Transfers",
     title: "Straight to storage, many at once",
-    text: "The engine only hands out addresses. The chunks travel side by side between your device and your storage, so your server isn’t in the way.",
+    text: "The engine only hands out presigned URLs. With those, your device sends the chunks to remote storage like S3 by itself, many side by side, and your server isn’t in the way.",
     points: [
       ["3.4 GB in 9 seconds", "And the same file again in under 3, because no chunk had to be sent."],
       ["30 MB of memory", "The SDK reads a few chunks at a time, never the whole file."],
@@ -45,30 +57,18 @@ const topics = [
   },
   {
     name: "Streaming",
-    title: "A server inside your browser",
-    text: "A service worker answers the browser’s requests with the SDK. Skip to the middle of a film, and it only fetches the chunks from there.",
+    title: "Stitched together in your browser",
+    text: "The SDK runs inside a service worker. It fetches chunks directly from remote storage like S3 and stitches them into one stream, so the browser sees a normal file.",
     points: [
+      ["No proxy", "No server of yours sits between the browser and the storage."],
+      ["Skip ahead", "Jump to the middle of a film, and only the chunks from there are fetched."],
       ["Real downloads", "Files go to the disk while they arrive, not into memory first."],
-      ["Quick previews", "Video, audio and PDFs only load the part that you look at."],
-      ["No proxy", "The browser gets the chunks from your storage by itself."],
     ],
     docs: "architecture/web-interface/downloads-service-worker",
     Drawing: Streaming,
   },
   {
-    name: "Virtual drive",
-    title: "All your files, none of the space",
-    text: "Finder and the Files app list everything in your drives. The content of a file comes when you open it, chunk by chunk.",
-    points: [
-      ["Part of the system", "It uses Apple’s File Provider, so there is no kernel extension."],
-      ["On Android as well", "Your drives are in the file picker, for every app."],
-      ["Works through bad Wi-Fi", "Changes wait on your device until the server has them."],
-    ],
-    docs: "architecture/darwin/fsextension",
-    Drawing: VirtualDrive,
-  },
-  {
-    name: "Sync",
+    name: "File Syncing",
     title: "One number per drive",
     text: "Every change raises the number of its drive and marks what changed with it. An app only asks for what came after the number it knows.",
     points: [
@@ -80,7 +80,7 @@ const topics = [
     Drawing: Sync,
   },
   {
-    name: "API",
+    name: "Robust APIs",
     title: "The same API our apps use",
     text: "Files, sharing and people are one GraphQL API. REST does the heavy part, uploads and downloads, and the SDK takes care of that for you.",
     points: [
@@ -95,7 +95,7 @@ const topics = [
     Drawing: Api,
   },
   {
-    name: "Scale",
+    name: "Infinite Scale",
     title: "Add a server, get more done",
     text: "Engines answer the apps, and workers do the jobs in the background. None of them keeps anything that another one needs, so you can run as many as you like.",
     points: [
