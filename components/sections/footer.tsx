@@ -61,7 +61,7 @@ export function Footer() {
           <Ring className="size-6" />
           Platrium
         </a>
-        <p>© 2026 Platrium. Open source under the AGPL 3.0.</p>
+        <p>© 2026 Atheesh Thirumalairajan. Open source under the AGPL 3.0.</p>
       </div>
     </footer>
   )
