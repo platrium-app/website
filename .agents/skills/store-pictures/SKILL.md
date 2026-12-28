@@ -17,6 +17,7 @@ node store/render.mjs ipad header # only these
 | --- | --- |
 | `store/kit.js`, `store/kit.css` | The parts: `ring`, `squares`, `device`, `piece`, `logo`, `show` |
 | `store/iphone.html`, `store/ipad.html` | One entry per slide: text, background, art, devices |
+| `store/duo.html` | iPhone Duo, both displays. `?set=duo-open` or `duo-closed` |
 | `store/header.html` | Header, search results and the universal image. Add `#safe` to the address to see the safe area |
 | `store/screens/` | Real pictures of the app, `<device>-<screen>.png` |
 | `store/finished/` | Small copies of the published pictures. Look at these first, and update them when a set changes |
@@ -47,11 +48,22 @@ Open a page in a browser to see all its slides next to each other. Opening `stor
 6. Start the app from the Home Screen, or the status bar shows a "Files" back button.
 7. Delete the simulators afterwards.
 
-A real device works over a cable, and is the only way for iPhone Duo without its large simulator:
+### iPhone Duo
+
+Needs the iOS 27.1 simulator or newer. Take every screen twice, fully closed and fully open, never half open:
+
+```bash
+xcrun simctl io <id> screenshot --display=1 --mask=ignored store/screens/closed-home.png # closed
+xcrun simctl io <id> screenshot --display=3 --mask=ignored store/screens/open-home.png   # open
+```
+
+Without `--display` it fails. The camera is missing in these pictures, `kit.css` draws it. In Files, close the sidebar when open and scroll the columns to the start.
+
+A real device works over a cable too:
 
 ```bash
 xcrun devicectl device info displays -d <id>
-xcrun devicectl device capture screenshot -d <id> --display-unique-id <display> --destination store/screens/duo-home.png
+xcrun devicectl device capture screenshot -d <id> --display-unique-id <display> --destination store/screens/open-home.png
 ```
 
 ## Sizes
@@ -60,7 +72,7 @@ xcrun devicectl device capture screenshot -d <id> --display-unique-id <display> 
 | --- | --- |
 | iPhone 6.3" | 1206 x 2622 |
 | iPad 13" | 2752 x 2064 |
-| iPhone Duo, outer and inner display | 1398 x 2034 and 2007 x 2853 |
+| iPhone Duo, closed and open | 1398 x 2034 and 2853 x 2007 |
 | Header | 3840 x 1646 |
 | Search results | 3840 x 2560 |
 | Universal | 5244 x 2950 |

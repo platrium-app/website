@@ -72,6 +72,33 @@ h2 {
 .ipad div {
   border-radius: 64px;
 }
+/* iPhone Duo, open and closed. Closed, the hinge is on the left. */
+.open {
+  width: 2300px;
+  padding: 34px;
+  border-radius: 159px;
+}
+.open div {
+  border-radius: 125px;
+}
+.closed {
+  width: 1000px;
+  padding: 22px;
+  border-radius: 30px 143px 143px 30px;
+}
+.closed div {
+  border-radius: 14px 121px 121px 14px;
+}
+.closed div::after {
+  content: "";
+  position: absolute;
+  left: 85.7%;
+  top: 4.31%;
+  width: 8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #000;
+}
 .piece {
   position: absolute;
   overflow: hidden;

@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url"
 const sets = {
   iphone: { width: 1206, height: 2622, slides: 7 },
   ipad: { width: 2752, height: 2064, slides: 7 },
+  "duo-open": { width: 2853, height: 2007, slides: 7, page: "duo" },
+  "duo-closed": { width: 1398, height: 2034, slides: 7, page: "duo" },
   header: { width: 3840, height: 1646, page: "header" },
   search: { width: 3840, height: 2560, page: "header" },
   universal: { width: 5244, height: 2950, page: "header" },

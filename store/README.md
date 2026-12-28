@@ -11,5 +11,7 @@ How they are made, the look and the sizes: [the skill](../.agents/skills/store-p
 
 ![iPhone](finished/iphone.webp)
 ![iPad](finished/ipad.webp)
+![iPhone Duo, open](finished/duo-open.webp)
+![iPhone Duo, closed](finished/duo-closed.webp)
 ![Header](finished/header.webp)
 ![Search results](finished/search.webp)

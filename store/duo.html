@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="kit.css" />
+<body></body>
+<script src="kit.js"></script>
+<script>
+  // iPhone Duo. ?set=duo-open: 2853 x 2007, ?set=duo-closed: 1398 x 2034
+  if (new URLSearchParams(location.search).get("set") != "duo-closed")
+    show(2853, 2007, { left: 150, top: 130, size: 200 }, [
+      {
+        text: "Self-hosted drive,\nrebuilt for speed.",
+        top: 270,
+        art: ring(2400, 900, 700),
+        inside: device("open-home", 130, 800, 2100, -4) + device("closed-boathouse", 2010, 830, 720, 5) + logo(150, 120, 80),
+      },
+      {
+        text: "Every account,\nevery server, one app.",
+        back: blue,
+        color: white,
+        art: squares([[0, 4, navy], [0, 5, white], [0, 6, navy], [0, 8, navy], [13, 0, navy], [12, 1, navy], [13, 1, red], [13, 2, navy], [13, 4, white], [13, 5, navy], [13, 7, navy], [13, 8, navy]], 27),
+        inside: device("open-home", 276, 640, 2300, 0, "filter:brightness(.8)") + piece("open-accounts", 546, 590, 1760, [447, 24, 1958, 1983], 118),
+      },
+      {
+        text: "Your drives, right\nin the Files app.",
+        art: squares([[0, 5, sky], [0, 6, blue], [0, 8, red], [12, 0, sky], [13, 1, blue], [13, 2, sky], [12, 2, blue], [13, 4, blue], [13, 5, red], [13, 7, sky], [13, 8, blue], [11, 1, sky]], 27),
+        inside: device("open-files", 276, 640, 2300),
+      },
+      {
+        text: "Find any file\nas you type.",
+        back: red,
+        color: white,
+        art: squares([[0, 4, wine], [0, 5, white], [0, 6, wine], [0, 8, wine], [13, 0, wine], [12, 0, wine], [13, 1, white], [12, 2, wine], [13, 3, wine], [13, 5, wine], [13, 6, white], [13, 7, wine]], 27),
+        inside: device("open-search", 276, 640, 2300) + piece("open-search", 200, 1106, 1200, [40, 585, 1100, 195], 60),
+      },
+      {
+        text: "Go back to an\nolder version.",
+        back: black,
+        color: white,
+        art: ring(2400, 1050, 700),
+        inside: device("open-versions", 726, 580, 1400, 0, "filter:brightness(.35)") + device("open-versions", 516, 680, 1820, 0, "filter:brightness(.6)") + device("open-versions", 276, 800, 2300) + piece("open-versions", 576, 790, 1700, [447, 24, 1958, 1983], 114),
+      },
+      {
+        text: "Share with the\nright people.",
+        art: ring(2400, 1050, 700),
+        inside: device("open-share", 276, 680, 2300, 4) + piece("open-share", 600, 1180, 1680, [495, 697, 1863, 600], 80, -3),
+      },
+      {
+        text: "Your files,\non your own server.",
+        back: blue,
+        color: white,
+        art: squares([[0, 4, navy], [0, 5, white], [0, 6, navy], [0, 8, red], [13, 0, navy], [13, 1, red], [12, 1, navy], [13, 2, navy], [13, 4, navy], [13, 5, white], [13, 7, navy], [13, 8, navy], [11, 0, navy]], 27),
+        inside: device("open-boathouse", 130, 720, 2100, -4) + device("closed-home", 2010, 830, 720, 5),
+      },
+    ])
+  else
+    show(1398, 2034, { left: 90, top: 95, size: 134 }, [
+      {
+        text: "Self-hosted drive,\nrebuilt for speed.",
+        top: 215,
+        art: ring(980, 1240, 560),
+        inside: device("closed-home", 170, 640, 1000, -5) + logo(90, 95, 60),
+      },
+      {
+        text: "Every account,\nevery server,\none app.",
+        back: blue,
+        color: white,
+        art: squares([[0, 4, white], [0, 5, navy], [0, 7, navy], [0, 8, red], [6, 0, navy], [6, 1, white], [6, 3, red], [6, 5, navy], [6, 6, white], [6, 8, navy]], 3),
+        inside: device("closed-accounts", 169, 580, 1060),
+      },
+      {
+        text: "Your drives, right\nin the Files app.",
+        art: squares([[0, 4, sky], [0, 5, blue], [0, 7, red], [0, 8, sky], [6, 0, red], [6, 1, sky], [6, 2, blue], [6, 4, sky], [6, 5, blue], [6, 7, sky], [6, 8, blue]], 3),
+        inside: device("closed-files", 169, 460, 1060),
+      },
+      {
+        text: "Find any file\nas you type.",
+        back: red,
+        color: white,
+        art: squares([[0, 3, wine], [0, 4, white], [0, 7, wine], [0, 8, white], [5, 0, wine], [6, 0, white], [6, 1, wine], [6, 3, wine], [6, 5, wine], [6, 6, white], [6, 8, wine]], 3),
+        inside: device("closed-search", 169, 460, 1060) + piece("closed-search", 70, 886, 1000, [40, 585, 1010, 195], 50),
+      },
+      {
+        text: "Go back to an\nolder version.",
+        back: black,
+        color: white,
+        art: ring(980, 900, 540),
+        inside: device("closed-versions", 319, 440, 760, 0, "filter:brightness(.35)") + device("closed-versions", 244, 500, 910, 0, "filter:brightness(.6)") + device("closed-versions", 169, 570, 1060) + piece("closed-versions", 74, 858, 970, [73, 366, 1074, 824], 92),
+      },
+      {
+        text: "Share with the\nright people.",
+        art: ring(980, 900, 540),
+        inside: device("closed-share", 169, 460, 1060) + piece("closed-share", 164, 970, 900, [73, 697, 1074, 598], 82),
+      },
+      {
+        text: "Your files, on\nyour own server.",
+        back: blue,
+        color: white,
+        art: squares([[0, 3, navy], [0, 4, red], [0, 7, white], [0, 8, navy], [6, 0, navy], [6, 1, white], [6, 3, navy], [6, 4, navy], [6, 6, red], [6, 8, navy]], 3),
+        inside: device("closed-boathouse", 190, 520, 1000, -5),
+      },
+    ])
+</script>

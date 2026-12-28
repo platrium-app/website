@@ -6,7 +6,7 @@ const blue = "#06f",
   wine = "#c8102e",
   white = "#fff",
   black = "#000"
-const screenWidth = { iphone: 1206, ipad: 2752 }
+const screenWidth = { iphone: 1206, ipad: 2752, open: 2853, closed: 1398 }
 
 // The ring of the logo.
 const ring = (x, y, r, a = blue, b = red, gap = 0.021) => {
@@ -23,7 +23,7 @@ const squares = (cells, left = 7) =>
 // A device with a picture from screens/ in it.
 const device = (screen, x, y, width, turn = 0, style = "") => {
   const kind = screen.split("-")[0],
-    z = width / { iphone: 1000, ipad: 2300 }[kind]
+    z = width / { iphone: 1000, ipad: 2300, open: 2300, closed: 1000 }[kind]
   return `<div class="device ${kind}" style="zoom:${z};left:${x / z}px;top:${y / z}px;transform:rotate(${turn}deg);${style}"><div><img src="screens/${screen}.png"></div></div>`
 }
 
