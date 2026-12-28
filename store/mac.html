@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="kit.css" />
+<body></body>
+<script src="kit.js"></script>
+<script>
+  // Mac: 2880 x 1800
+  show(2880, 1800, { left: 150, top: 120, size: 190 }, [
+    {
+      text: "Self-hosted drive,\nrebuilt for speed.",
+      top: 250,
+      art: ring(2440, 1000, 700),
+      inside: device("mac-home", 170, 760, 2300, -4) + logo(150, 110, 80),
+    },
+    {
+      text: "Your drives,\nright in Finder.",
+      art: squares([[0, 4, sky], [0, 5, blue], [0, 7, red], [0, 8, blue], [13, 0, sky], [14, 0, blue], [14, 1, sky], [13, 2, blue], [14, 3, blue], [14, 4, red], [14, 6, sky], [14, 7, blue]], -30),
+      inside: device("mac-finder", 290, 600, 2300) + piece("mac-finder", 1870, 1090, 900, [1490, 224, 540, 360], 44, -6),
+    },
+    {
+      text: "Find any file\nas you type.",
+      back: red,
+      color: white,
+      art: squares([[0, 4, wine], [0, 5, white], [0, 6, wine], [0, 8, wine], [14, 0, wine], [13, 0, wine], [14, 1, white], [13, 2, wine], [14, 3, wine], [14, 5, wine], [14, 6, white], [14, 7, wine]], -30),
+      inside: device("mac-search", 290, 600, 2300) + piece("mac-search", 1310, 540, 1420, [1379, 8, 652, 88], 80) + piece("mac-search", 700, 900, 1850, [432, 288, 860, 76], 40),
+    },
+    {
+      text: "Go back to an\nolder version.",
+      back: black,
+      color: white,
+      art: ring(2440, 1000, 700),
+      inside: device("mac-versions", 690, 530, 1500, 0, "filter:brightness(.35)") + device("mac-versions", 490, 620, 1900, 0, "filter:brightness(.6)") + device("mac-versions", 290, 730, 2300) + piece("mac-versions", 740, 790, 1400, [587, 105, 878, 625], 76),
+    },
+    {
+      text: "Share with the\nright people.",
+      art: ring(2440, 1000, 700),
+      inside: device("mac-share", 320, 640, 2300, 4) + piece("mac-share", 760, 960, 1560, [586, 475, 880, 316], 56, -3),
+    },
+    {
+      text: "Your files,\non your own server.",
+      back: blue,
+      color: white,
+      art: squares([[0, 4, navy], [0, 5, white], [0, 6, navy], [0, 8, red], [14, 0, navy], [14, 1, red], [13, 1, navy], [14, 2, navy], [14, 4, navy], [14, 5, white], [14, 7, navy], [12, 0, navy]], -30),
+      inside: device("mac-boathouse", 290, 680, 2300, -4),
+    },
+  ])
+</script>

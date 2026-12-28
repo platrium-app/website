@@ -99,6 +99,18 @@ h2 {
   border-radius: 50%;
   background: #000;
 }
+/* A window on the Mac, without a bezel. */
+.mac {
+  width: 2300px;
+  border-radius: 58px;
+  background: none;
+  box-shadow:
+    0 60px 120px #0005,
+    0 0 0 2px #0003;
+}
+.mac div {
+  border-radius: 58px;
+}
 .piece {
   position: absolute;
   overflow: hidden;

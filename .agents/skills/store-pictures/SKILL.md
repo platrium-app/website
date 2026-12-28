@@ -1,6 +1,6 @@
 ---
 name: store-pictures
-description: Make or change the App Store pictures of Platrium (iPhone, iPad, iPhone Duo, header, search results). Use for new screenshots, new captions, new sizes or a new device.
+description: Make or change the App Store pictures of Platrium (iPhone, iPad, iPhone Duo, Mac, header, search results). Use for new screenshots, new captions, new sizes or a new device.
 ---
 
 # App Store pictures
@@ -16,7 +16,7 @@ node store/render.mjs ipad header # only these
 | File | What it is |
 | --- | --- |
 | `store/kit.js`, `store/kit.css` | The parts: `ring`, `squares`, `device`, `piece`, `logo`, `show` |
-| `store/iphone.html`, `store/ipad.html` | One entry per slide: text, background, art, devices |
+| `store/iphone.html`, `store/ipad.html`, `store/mac.html` | One entry per slide: text, background, art, devices |
 | `store/duo.html` | iPhone Duo, both displays. `?set=duo-open` or `duo-closed` |
 | `store/header.html` | Header, search results and the universal image. Add `#safe` to the address to see the safe area |
 | `store/screens/` | Real pictures of the app, `<device>-<screen>.png` |
@@ -66,6 +66,14 @@ xcrun devicectl device info displays -d <id>
 xcrun devicectl device capture screenshot -d <id> --display-unique-id <display> --destination store/screens/open-home.png
 ```
 
+### Mac
+
+Take the window on a Retina screen, 1026 x 604 points, so every picture is 2052 x 1208. Use light mode and the example account, and keep the window in front, or its buttons are grey. Take only the window, without its shadow; `kit.css` rounds the corners.
+
+- Finder: open the drive in column view, hide the sidebar (it lists your own places), and pick a downloaded picture so the preview shows.
+- If Finder can't open the drive, macOS may be starting the extension of a deleted build. `pluginkit -m -A -D -v | grep -i platrium` and the log of `fileproviderd` show which one. Remove it with `lsregister -u <app>`.
+- `accounts.sh` is not for a real Mac: the example accounts would show up in Finder. That is why the Mac set has no accounts slide.
+
 ## Sizes
 
 | Set | Pixels |
@@ -73,6 +81,7 @@ xcrun devicectl device capture screenshot -d <id> --display-unique-id <display> 
 | iPhone 6.3" | 1206 x 2622 |
 | iPad 13" | 2752 x 2064 |
 | iPhone Duo, closed and open | 1398 x 2034 and 2853 x 2007 |
+| Mac | 2880 x 1800 |
 | Header | 3840 x 1646 |
 | Search results | 3840 x 2560 |
 | Universal | 5244 x 2950 |
