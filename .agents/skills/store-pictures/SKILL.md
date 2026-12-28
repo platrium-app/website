@@ -1,9 +1,9 @@
 ---
 name: store-pictures
-description: Make or change the App Store pictures of Platrium (iPhone, iPad, iPhone Duo, Mac, header, search results). Use for new screenshots, new captions, new sizes or a new device.
+description: Make or change the App Store and Microsoft Store pictures of Platrium (iPhone, iPad, iPhone Duo, Mac, Windows, header, search results). Use for new screenshots, new captions, new sizes or a new device.
 ---
 
-# App Store pictures
+# Store pictures
 
 There is no framework. Each set is a web page in `store/`, and headless Chrome takes a picture of every slide at the exact size.
 
@@ -16,7 +16,7 @@ node store/render.mjs ipad header # only these
 | File | What it is |
 | --- | --- |
 | `store/kit.js`, `store/kit.css` | The parts: `ring`, `squares`, `device`, `piece`, `logo`, `show` |
-| `store/iphone.html`, `store/ipad.html`, `store/mac.html` | One entry per slide: text, background, art, devices |
+| `store/iphone.html`, `store/ipad.html`, `store/mac.html`, `store/windows.html` | One entry per slide: text, background, art, devices |
 | `store/duo.html` | iPhone Duo, both displays. `?set=duo-open` or `duo-closed` |
 | `store/header.html` | Header, search results and the universal image. Add `#safe` to the address to see the safe area |
 | `store/screens/` | Real pictures of the app, `<device>-<screen>.png` |
@@ -74,6 +74,13 @@ Take the window on a Retina screen, 1026 x 604 points, so every picture is 2052 
 - If Finder can't open the drive, macOS may be starting the extension of a deleted build. `pluginkit -m -A -D -v | grep -i platrium` and the log of `fileproviderd` show which one. Remove it with `lsregister -u <app>`.
 - `accounts.sh` is not for a real Mac: the example accounts would show up in Finder. That is why the Mac set has no accounts slide.
 
+### Windows
+
+Any Windows 11 PC works, also over Remote Desktop: turn on "Optimize for Retina displays" there, or the pictures are soft. Use light mode. Every app window is 2204 x 1502 pixels, cut exactly at its edge; `kit.css` rounds the corners.
+
+- The PC must reach the example engine over https, and `APP_URL` must be that same address, or signing in fails. A named Cloudflare tunnel works. Take it down afterwards.
+- File Explorer: press "Open folder" in the app, open the drive from the navigation pane so the address starts with "Platrium", and scroll the pane until only the example drive shows. Scale the picture to 2204 wide.
+
 ## Sizes
 
 | Set | Pixels |
@@ -82,8 +89,9 @@ Take the window on a Retina screen, 1026 x 604 points, so every picture is 2052 
 | iPad 13" | 2752 x 2064 |
 | iPhone Duo, closed and open | 1398 x 2034 and 2853 x 2007 |
 | Mac | 2880 x 1800 |
+| Windows | 3840 x 2160 |
 | Header | 3840 x 1646 |
 | Search results | 3840 x 2560 |
 | Universal | 5244 x 2950 |
 
-PNG without transparency, up to 10 per device. Check the current rules: [screenshots](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications), [header and search](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications).
+PNG without transparency, up to 10 per device. The Microsoft Store takes 1366 x 768 up to 3840 x 2160, below 50 MB. Check the current rules: [screenshots](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications), [header and search](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications), [Microsoft Store](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/screenshots-and-images).

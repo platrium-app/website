@@ -1,6 +1,6 @@
-# App Store pictures
+# Store pictures
 
-The pages, parts and app screens behind Platrium's App Store pictures.
+The pages, parts and app screens behind Platrium's App Store and Microsoft Store pictures.
 
 ```bash
 npm install
@@ -14,5 +14,6 @@ How they are made, the look and the sizes: [the skill](../.agents/skills/store-p
 ![iPhone Duo, open](finished/duo-open.webp)
 ![iPhone Duo, closed](finished/duo-closed.webp)
 ![Mac](finished/mac.webp)
+![Windows](finished/windows.webp)
 ![Header](finished/header.webp)
 ![Search results](finished/search.webp)

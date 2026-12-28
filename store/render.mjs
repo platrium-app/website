@@ -9,6 +9,7 @@ const sets = {
   "duo-open": { width: 2853, height: 2007, slides: 7, page: "duo" },
   "duo-closed": { width: 1398, height: 2034, slides: 7, page: "duo" },
   mac: { width: 2880, height: 1800, slides: 6 },
+  windows: { width: 3840, height: 2160, slides: 6 },
   header: { width: 3840, height: 1646, page: "header" },
   search: { width: 3840, height: 2560, page: "header" },
   universal: { width: 5244, height: 2950, page: "header" },

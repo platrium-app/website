@@ -111,6 +111,17 @@ h2 {
 .mac div {
   border-radius: 58px;
 }
+.windows {
+  width: 2204px;
+  border-radius: 16px;
+  background: none;
+  box-shadow:
+    0 60px 120px #0005,
+    0 0 0 2px #0003;
+}
+.windows div {
+  border-radius: 16px;
+}
 .piece {
   position: absolute;
   overflow: hidden;
