@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="kit.css" />
+<body></body>
+<script src="kit.js"></script>
+<script>
+  // The wide picture on top of the page in the Microsoft Store. It may not have the name of the
+  // app in it, and the Store writes over the lower third.
+  const [w, h] = [3840, 2160]
+  const side = squares([[0, 0, sky], [1, 0, red], [0, 1, blue], [1, 1, sky], [-1, 1, sky], [1, 2, blue], [0, 3, sky], [1, 4, sky], [1, 5, blue], [0, 6, sky], [1, 6, red]], 0)
+  document.body.innerHTML = `<div class="slide" style="left:0;width:${w}px;height:${h}px;background:#fff">
+    <svg width="${w}" height="${h}">${ring(560, 960, 900)}<g transform="translate(${w - 400})">${side}</g></svg>
+    ${device("windows-boathouse", 1560, 200, 1960, 4)}
+    ${device("windows-home", 150, 380, 1960, -5)}
+    ${device("windows-explorer", 760, 640, 2300)}
+  </div>`
+</script>
