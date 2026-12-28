@@ -19,6 +19,7 @@ node store/render.mjs ipad header # only these
 | `store/iphone.html`, `store/ipad.html` | One entry per slide: text, background, art, devices |
 | `store/header.html` | Header, search results and the universal image. Add `#safe` to the address to see the safe area |
 | `store/screens/` | Real pictures of the app, `<device>-<screen>.png` |
+| `store/finished/` | Small copies of the published pictures. Look at these first, and update them when a set changes |
 | `store/accounts.sh` | Example servers in the account list of a simulator |
 
 Open a page in a browser to see all its slides next to each other. Opening `store/header.html` needs `?set=header`, `search` or `universal`.
