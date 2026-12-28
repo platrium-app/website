@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="kit.css" />
+<body></body>
+<script src="kit.js"></script>
+<script>
+  // iPhone 6.3": 1206 x 2622
+  // The ring runs from one slide into the next.
+  const gap = 0.035
+
+  const accounts = () => {
+    let y = 1232, cards = "", labels = ""
+    // Per server: where its name, its card, the height of the card and its address are on the screen.
+    for (const [name, card, height, address] of [[422, 518, 466, 1006], [1101, 1196, 311, 1527], [1624, 1717, 311, 2048]]) {
+      labels += piece("iphone-accounts", 200, y, 770, [90, name, 971, 62], 0, 0, "label")
+      cards += piece("iphone-accounts", 63, (y += 62), 1080, [48, card, 1110, height], 74)
+      labels += piece("iphone-accounts", 200, (y += (height * 1080) / 1110 + 16), 770, [90, address, 971, 62], 0, 0, "label")
+      y += 74
+    }
+    return `<div style="position:absolute;left:125px;top:1225px;width:956px;height:1400px;background:#f2f2f7"></div>${cards}${labels}`
+  }
+
+  show(1206, 2622, { left: 84, top: 130, size: 148 }, [
+    {
+      text: "Self-hosted\ndrive, rebuilt\nfor speed.",
+      top: 262,
+      art: ring(1206, 1810, 1010, blue, red, gap),
+      inside: device("iphone-home", 170, 930, 1010, -7) + logo(84, 120, 66, gap),
+    },
+    {
+      text: "Every account,\nevery server,\none app.",
+      back: blue,
+      color: white,
+      art: ring(0, 1810, 1010, navy, red, gap),
+      inside: device("iphone-accounts", 103, 880, 1000) + accounts(),
+    },
+    {
+      text: "Your drives,\nright in the\nFiles app.",
+      art: squares([[0, 8, sky], [0, 9, blue], [1, 10, sky], [0, 11, blue], [0, 12, red], [5, 6, sky], [5, 7, blue], [4, 5, sky], [5, 9, sky], [5, 10, blue], [5, 11, blue], [5, 12, sky]]),
+      inside: device("iphone-files", 60, 890, 1000, 5) + piece("iphone-preview", 420, 1980, 860, [60, 915, 1086, 790], 44, -8),
+    },
+    {
+      text: "Find any file\nas you type.",
+      back: red,
+      color: white,
+      art: squares([[0, 10, white], [0, 11, wine], [0, 9, wine], [1, 8, wine], [0, 7, wine], [5, 4, wine], [5, 5, white], [5, 6, wine], [4, 4, wine], [5, 9, wine], [5, 10, wine], [5, 11, white], [5, 12, wine], [0, 12, wine]]),
+      inside: device("iphone-search", 103, 720, 1000) + piece("iphone-search", 28, 876, 1150, [48, 206, 946, 138], 90) + piece("iphone-search", 28, 1304, 1150, [30, 733, 1146, 186], 50),
+    },
+    {
+      text: "Go back to an\nolder version.",
+      back: black,
+      color: white,
+      art: ring(1206, 1900, 960, blue, red, gap),
+      inside: device("iphone-versions", 243, 660, 720, 0, "filter:brightness(.35)") + device("iphone-versions", 183, 790, 840, 0, "filter:brightness(.6)") + device("iphone-versions", 103, 940, 1000),
+    },
+    {
+      text: "Share with the\nright people.",
+      art: ring(0, 1900, 960, blue, red, gap),
+      inside: device("iphone-share", 150, 760, 1000, 6) + piece("iphone-share", 24, 1420, 1100, [48, 848, 1110, 598], 76, -4),
+    },
+    {
+      text: "Your files,\non your own\nserver.",
+      back: blue,
+      color: white,
+      art: squares([[0, 5, navy], [0, 6, white], [1, 5, navy], [0, 7, navy], [5, 4, navy], [5, 5, navy], [5, 7, red], [5, 8, navy], [0, 10, navy], [0, 11, red], [0, 12, navy], [5, 11, white], [5, 12, navy], [4, 4, navy]]),
+      inside: device("iphone-home", -420, 1060, 900, -9) + device("iphone-boathouse", 190, 900, 980, 6),
+    },
+  ])
+</script>

@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="kit.css" />
+<body></body>
+<script src="kit.js"></script>
+<script>
+  // Product page header, search results, and the one that covers both. Apple crops these:
+  // only the safe area is always visible, so the logo and the headline stay inside it.
+  const kind = new URLSearchParams(location.search).get("set")
+  const side = squares([[0, 1, sky], [1, 0, sky], [1, 1, blue], [2, 0, red], [2, 1, sky], [2, 2, blue], [1, 3, sky], [2, 4, sky], [2, 5, blue], [2, 6, red], [1, 6, sky], [2, 7, blue]], 0)
+  const { w, h, safe, size, ringAt, devices } = {
+    header: {
+      w: 3840, h: 1646, safe: [1097, 493, 1646, 661], size: 206, ringAt: [330, 900, 640],
+      devices: device("iphone-home", 80, 440, 620, -8) + device("iphone-files", 480, 900, 540, 7) + device("ipad-files", 2820, 680, 1500, -7),
+    },
+    search: {
+      w: 3840, h: 2560, safe: [836, 765, 2168, 1030], size: 250, ringAt: [130, 900, 760],
+      devices: device("ipad-files", 770, 1560, 2300) + device("iphone-home", 250, 1430, 700, -7) + device("iphone-search", 2890, 1430, 700, 7),
+    },
+    universal: {
+      w: 5244, h: 2950, safe: [1921, 660, 1402, 962], size: 180, ringAt: [500, 1450, 1080],
+      devices: device("ipad-files", 1172, 1480, 2900) + device("iphone-home", 560, 1330, 880, -7) + device("iphone-search", 3804, 1330, 880, 7),
+    },
+  }[kind]
+
+  document.body.innerHTML = `<div class="slide" style="left:0;width:${w}px;height:${h}px;background:#fff">
+    <svg width="${w}" height="${h}">${ring(...ringAt)}<g transform="translate(${w - 603})">${side}</g></svg>${devices}
+    <div style="position:absolute;left:${safe[0]}px;width:${safe[2]}px;top:${safe[1]}px;text-align:center">
+      ${logo(0, 0, size * 0.44).replace("left:0px", "left:0;right:0;justify-content:center")}
+      <h2 style="left:-500px;right:-500px;top:${size * 0.86}px;font-size:${size}px">Self-hosted drive,\nrebuilt for speed.</h2>
+    </div>
+    ${location.hash == "#safe" ? `<div style="position:absolute;outline:8px solid lime;left:${safe[0]}px;top:${safe[1]}px;width:${safe[2]}px;height:${safe[3]}px"></div>` : ""}
+  </div>`
+</script>

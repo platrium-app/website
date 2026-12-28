@@ -1,0 +1,67 @@
+---
+name: store-pictures
+description: Make or change the App Store pictures of Platrium (iPhone, iPad, iPhone Duo, header, search results). Use for new screenshots, new captions, new sizes or a new device.
+---
+
+# App Store pictures
+
+There is no framework. Each set is a web page in `store/`, and headless Chrome takes a picture of every slide at the exact size.
+
+```bash
+npm install                       # for the font
+node store/render.mjs             # everything, into app-store/ (not committed)
+node store/render.mjs ipad header # only these
+```
+
+| File | What it is |
+| --- | --- |
+| `store/kit.js`, `store/kit.css` | The parts: `ring`, `squares`, `device`, `piece`, `logo`, `show` |
+| `store/iphone.html`, `store/ipad.html` | One entry per slide: text, background, art, devices |
+| `store/header.html` | Header, search results and the universal image. Add `#safe` to the address to see the safe area |
+| `store/screens/` | Real pictures of the app, `<device>-<screen>.png` |
+| `store/accounts.sh` | Example servers in the account list of a simulator |
+
+Open a page in a browser to see all its slides next to each other. Opening `store/header.html` needs `?set=header`, `search` or `universal`.
+
+## Look
+
+- Colours, ring and squares are the ones of the website. The font is Schibsted Grotesk.
+- One short sentence per slide, two or three lines, about one thing the app does today.
+- The first three slides matter most: they show in search results.
+- `piece` cuts a part out of a screen and shows it larger on top. Put it over the same part of the screen, or it shows twice.
+- Keep a ring whole on one slide. The App Store leaves space between slides, so halves never line up. (The iPhone set still has rings across two slides. It is published that way.)
+- No text over art or devices. Light and dark mode is not a selling point.
+
+## Take the screens
+
+1. Run an engine with its own database, port and example data. Never use real accounts. The example is "Alder Studio" with nora@alder.example, the drives Projects, Office, Marketing and Photos, and coloured folders. Spread the dates out, or everything shows the same day.
+2. Make new simulators, so nobody's own ones change, and set the status bar:
+   ```bash
+   xcrun simctl status_bar <id> override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3
+   xcrun simctl io <id> screenshot store/screens/iphone-home.png
+   ```
+3. Build the app, sign in, open each screen and take it. Pull sheets fully open, they look cleaner.
+4. iPad: turn it to landscape and drag the edge of the sidebar as wide as it goes, again after every launch. In Files, use the column view.
+5. Accounts: `store/accounts.sh <id> on`, take the picture, then `off`. The example accounts stay in the Files app: hide them there with Edit Sidebar.
+6. Start the app from the Home Screen, or the status bar shows a "Files" back button.
+7. Delete the simulators afterwards.
+
+A real device works over a cable, and is the only way for iPhone Duo without its large simulator:
+
+```bash
+xcrun devicectl device info displays -d <id>
+xcrun devicectl device capture screenshot -d <id> --display-unique-id <display> --destination store/screens/duo-home.png
+```
+
+## Sizes
+
+| Set | Pixels |
+| --- | --- |
+| iPhone 6.3" | 1206 x 2622 |
+| iPad 13" | 2752 x 2064 |
+| iPhone Duo, outer and inner display | 1398 x 2034 and 2007 x 2853 |
+| Header | 3840 x 1646 |
+| Search results | 3840 x 2560 |
+| Universal | 5244 x 2950 |
+
+PNG without transparency, up to 10 per device. Check the current rules: [screenshots](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications), [header and search](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications).
