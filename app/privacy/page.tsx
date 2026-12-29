@@ -145,10 +145,6 @@ export default function Privacy() {
             </p>
           </Section>
 
-          <Section title="Children">
-            <p>The apps aren&apos;t made for children, and we don&apos;t knowingly collect data about them.</p>
-          </Section>
-
           <Section title="Changes">
             <p>If this policy changes, the new version will be on this page, with a new date at the top.</p>
           </Section>
