@@ -48,9 +48,9 @@ export default function Privacy() {
 
           <Section title="Who this policy is from">
             <p>
-              &ldquo;We&rdquo; are the makers of Platrium: Atheesh, who runs the project and is responsible for the data
-              described here. This policy covers the Platrium apps for iPhone, iPad, Mac, Android, Windows and Linux,
-              and the website platrium.org. You can reach us at {email}.
+              &ldquo;We&rdquo; are the Platrium project, which is responsible for the data described here. This policy covers
+              the Platrium apps for iPhone, iPad, Mac, Android, Windows and Linux, and the website platrium.org. You can
+              reach us at {email}.
             </p>
           </Section>
 
