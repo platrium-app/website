@@ -15,6 +15,7 @@ const columns = [
       ["Report a problem", `${site.github}/issues`],
       ["Community licence", `${site.github}/blob/main/LICENSE`],
       ["Enterprise licence", `${site.github}/blob/main/LICENSE-ENTERPRISE`],
+      ["Privacy policy", "/privacy"],
     ],
   },
 ]
@@ -45,7 +46,7 @@ export function Footer() {
                 <li key={name}>
                   <a
                     href={href}
-                    target={href.startsWith("#") ? undefined : "_blank"}
+                    target={href.startsWith("/") ? undefined : "_blank"}
                     className="inline-block py-1.5 underline-offset-4 hover:text-ink hover:underline"
                   >
                     {name}
