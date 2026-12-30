@@ -2,7 +2,17 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
 import { site } from "@/app/site"
-import { Api, Chunks, Scale, Sdk, Streaming, Sync, Transfers, VirtualDrive } from "@/components/sections/tech-drawings"
+import {
+  Api,
+  Chunks,
+  Scale,
+  Sdk,
+  Streaming,
+  Sync,
+  Telemetry,
+  Transfers,
+  VirtualDrive,
+} from "@/components/sections/tech-drawings"
 import { Arrow } from "@/components/ui/arrow"
 
 const topics = [
@@ -107,6 +117,18 @@ const topics = [
     docs: "architecture/clusters",
     Drawing: Scale,
   },
+  {
+    name: "Observability",
+    title: "See what your servers are doing",
+    text: "The engine, the workers and Conduit report metrics and traces over OpenTelemetry. Send them to the tools you have already, such as Grafana with Prometheus or Mimir.",
+    points: [
+      ["Dashboards included", "For uploads, storage, jobs, databases and Conduit, with alerts for Prometheus."],
+      ["Follow a request", "One trace goes from Conduit to the engine, and on to the worker."],
+      ["Nothing private", "Names of files and people, tokens and addresses are never in it."],
+    ],
+    docs: "architecture/telemetry",
+    Drawing: Telemetry,
+  },
 ]
 
 export function Technology() {
@@ -158,7 +180,7 @@ export function Technology() {
             role="tablist"
             aria-label="Technology"
             onKeyDown={onKeyDown}
-            className="grid grid-cols-2 gap-px border-b border-edge bg-edge sm:grid-cols-4 lg:grid-cols-8"
+            className="grid grid-cols-3 gap-px border-b border-edge bg-edge lg:grid-cols-9"
           >
             {topics.map(({ name }, n) => (
               <button
@@ -170,7 +192,7 @@ export function Technology() {
                 aria-selected={n === active}
                 tabIndex={n === active ? 0 : -1}
                 onClick={() => pick(n)}
-                className={`relative h-14 cursor-pointer bg-page text-sm font-medium -outline-offset-2! transition-colors sm:h-16 sm:text-base ${n === active ? "" : "text-muted hover:text-ink"}`}
+                className={`relative h-14 cursor-pointer bg-page text-[0.8125rem] font-medium -outline-offset-2! transition-colors sm:h-16 sm:text-base lg:text-sm xl:text-base ${n === active ? "" : "text-muted hover:text-ink"}`}
               >
                 {name}
                 {n === active && (

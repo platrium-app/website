@@ -8,13 +8,13 @@ const rows: [name: string, about: string, community: Value, enterprise: Value][]
   ["Office integration", "With an editor that speaks WOPI.", true, true],
   ["Single Sign-On", "With your OpenID Connect provider.", true, true],
   ["Clusters", "With every database, storage and queue.", true, true],
+  ["Metrics and traces", "With OpenTelemetry, and dashboards for Grafana.", true, true],
   ["Storage limits for drives", "For all of them, or for a single one.", true, true],
   ["Multi-tenancy", "Several organizations, each with its own people, files and sign-in.", false, true],
   ["Storage limits for organizations", "For everything that one of them stores.", false, true],
+  ["SCIM provisioning", "Your identity provider adds and removes people and groups.", false, true],
+  ["Audit logs with SIEM export", "Who did what, and when, sent over OpenTelemetry.", false, true],
   ["SAML sign-in", "For identity providers without OpenID Connect.", false, "Planned"],
-  ["SCIM", "Adds and removes people from your identity provider.", false, "Planned"],
-  ["Audit logs", "Who did what, and when.", false, "Planned"],
-  ["SIEM export", "The audit logs, in the tools you already use.", false, "Planned"],
   ["Licence", "", "AGPL 3.0", "Subscription"],
 ]
 

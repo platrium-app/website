@@ -510,3 +510,94 @@ export function Scale() {
     </Drawing>
   )
 }
+
+/** All programs report to one collector, which passes metrics and traces on. */
+export function Telemetry() {
+  const colors = ["accent", "blue"] as const
+  const fill = { accent: "fill-accent", blue: "fill-blue" }
+  return (
+    <Drawing>
+      <Label x={200} y={13} middle>
+        OpenTelemetry
+      </Label>
+      <Label x={354} y={13} middle>
+        Ex. Grafana
+      </Label>
+      {["Conduit", "Engine", "Worker"].map((name, n) => {
+        const y = 22 + n * 89
+        return (
+          <g key={name}>
+            <path d={`M92 ${y + 30.5}H154`} />
+            {count(6).map((turn) => (
+              <Chunk
+                key={turn}
+                x={70}
+                y={y + 24.5}
+                className={fill[colors[turn % 2]]}
+                style={step(turn * 0.12 + n * 0.04, 0.14, move(100, 0))}
+              />
+            ))}
+            <Box x={0} y={y} w={92} h={60} className="fill-page" />
+            <Label x={46} y={y + 34} middle>
+              {name}
+            </Label>
+          </g>
+        )
+      })}
+      {colors.map((color, n) => (
+        <g key={color}>
+          <path d={`M246 ${76.5 + n * 130}H308`} />
+          {count(6).map((turn) => (
+            <Chunk
+              key={turn}
+              x={220}
+              y={70.5 + n * 130}
+              className={fill[color]}
+              style={step(0.16 + turn * 0.12 + n * 0.06, 0.12, move(100, 0))}
+            />
+          ))}
+        </g>
+      ))}
+      <Box x={154} y={22} w={92} h={238} className="fill-page" />
+      <Label x={200} y={145} middle>
+        Collector
+      </Label>
+      <Box x={308} y={22} w={92} h={108} className="fill-page" />
+      <Label x={318} y={42}>
+        Metrics
+      </Label>
+      {[22, 34, 28, 48, 40, 60].map((height, n) => (
+        <rect
+          key={n}
+          x={318 + n * 12.4}
+          y={120 - height}
+          width="10"
+          height={height}
+          className="step origin-bottom fill-accent stroke-none [transform-box:fill-box]"
+          style={step(0.26 + n * 0.12, 0.1, { scale: "1 var(--e)" })}
+        />
+      ))}
+      <Box x={308} y={152} w={92} h={108} className="fill-page" />
+      <Label x={318} y={172}>
+        Traces
+      </Label>
+      {[
+        [0, 72],
+        [6, 46],
+        [14, 26],
+        [44, 28],
+        [52, 14],
+      ].map(([x, width], n) => (
+        <rect
+          key={n}
+          x={318 + x}
+          y={184 + n * 14}
+          width={width}
+          height="8"
+          className="step origin-left fill-blue stroke-none [transform-box:fill-box]"
+          style={step(0.32 + n * 0.13, 0.1, { scale: "var(--e) 1" })}
+        />
+      ))}
+    </Drawing>
+  )
+}
