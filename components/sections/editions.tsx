@@ -14,7 +14,7 @@ const rows: [name: string, about: string, community: Value, enterprise: Value][]
   ["Storage limits for organizations", "For everything that one of them stores.", false, true],
   ["SCIM provisioning", "Your identity provider adds and removes people and groups.", false, true],
   ["Audit logs with SIEM export", "Who did what, and when, sent over OpenTelemetry.", false, true],
-  ["SAML sign-in", "For identity providers without OpenID Connect.", false, "Planned"],
+  ["SAML sign-in", "For identity providers without OpenID Connect.", false, true],
   ["Licence", "", "AGPL 3.0", "Subscription"],
 ]
 
